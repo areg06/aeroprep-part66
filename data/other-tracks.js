@@ -130,7 +130,7 @@
         "16.5 · Starting and ignition systems",
         [
           "An engine-driven magneto generates the electrical energy for spark ignition from mechanical rotation. In a conventional dual-magneto installation each magneto supplies one plug in each cylinder. The two ignition paths provide redundancy and initiate combustion at two locations.",
-          "For an exam question, trace the energy source before choosing an answer. An aircraft electrical bus may supply a starter motor while engine-driven magnetos sustain ignition once the engine runs. Electronic ignition installations can have different supply dependencies.",
+          "The starter and ignition systems can draw energy from different sources. An aircraft electrical bus may supply a starter motor while engine-driven magnetos sustain ignition once the engine runs. Electronic ignition installations can have different supply dependencies.",
         ],
         "Why can a conventional pair of engine-driven magnetos continue to provide ignition after loss of the main electrical bus?",
         "Each generates its own ignition energy from engine rotation. Its spark supply is independent of normal bus power.",
@@ -142,7 +142,7 @@
         "16.7 · Supercharging and turbocharging",
         [
           "In a turbocharged piston engine the exhaust turbine drives a compressor that raises induction-air pressure. A wastegate controls the fraction of exhaust flow that bypasses the turbine. This gives the system a means of regulating compressor drive and manifold pressure.",
-          "Compression also heats the air. An intercooler transfers heat out of the charge before it enters the engine. At the same absolute pressure, cooler air has greater density. In an exam diagram, distinguish the charge-air path from the exhaust path that drives the turbine.",
+          "Compression also heats the air. An intercooler transfers heat out of the charge before it enters the engine. At the same absolute pressure, cooler air has greater density. The charge air passes through the compressor and intercooler, while a separate exhaust stream drives the turbine.",
         ],
         "With other conditions unchanged, what is the initial effect of sending more exhaust around the turbine?",
         "Less exhaust energy reaches the turbine. Compressor drive and the tendency to produce boost decrease.",
@@ -156,7 +156,7 @@
         "18.1 · Fundamentals",
         [
           "In a battery-electric installation using an AC motor, the battery supplies DC power. The inverter switches that input to supply controlled phase currents. Electromagnetic torque turns the motor shaft, and the propeller transfers momentum to the surrounding air.",
-          "At steady conditions motor efficiency is shaft output power divided by electrical input power. For a motor receiving 80 kW and delivering 72 kW, efficiency is 90%. The remaining 8 kW is lost, principally as heat. Account for each component separately if the question includes both inverter and motor losses.",
+          "At steady conditions motor efficiency is shaft output power divided by electrical input power. For a motor receiving 80 kW and delivering 72 kW, efficiency is 90%. The remaining 8 kW is lost, principally as heat. Account for each component separately when measuring the efficiency of a complete drive.",
         ],
         "A motor has an electrical input of 60 kW and shaft output of 54 kW. What are the efficiency and loss?",
         "90% efficiency and 6 kW loss. Divide output by input for efficiency and subtract output from input for loss.",

@@ -1,0 +1,91 @@
+.workshop-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(210px, 1fr);
+  align-items: start;
+  gap: 18px;
+}
+.workshop-case > h2 {
+  margin: 8px 0 12px;
+}
+.workshop-case p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+.workshop-steps {
+  margin: 22px 0;
+  padding: 0 0 0 1.55rem;
+}
+.workshop-steps li {
+  padding: 2px 0 14px 5px;
+}
+.workshop-steps li::marker {
+  color: var(--violet);
+  font-weight: 700;
+}
+.workshop-steps h3,
+.workshop-outcome h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+.workshop-outcome {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--lilac);
+}
+.workshop-outcome p {
+  margin: 0;
+  color: var(--ink);
+}
+.workshop-archive {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 14px;
+  margin: 0;
+}
+.workshop-archive h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+.workshop-archive summary {
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--ink);
+  padding: 4px;
+}
+.workshop-archive ul {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+.workshop-archive a {
+  display: block;
+  border-radius: 6px;
+  padding: 8px;
+  color: var(--ink);
+  font-weight: 550;
+  line-height: 1.45;
+}
+.workshop-archive a[aria-current="page"],
+.workshop-archive a:hover {
+  background: var(--lilac);
+}
+.workshop-archive a time {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+.workshop-case .sources a {
+  display: block;
+  overflow-wrap: anywhere;
+  margin: 8px 0;
+}
+@media (max-width: 950px) {
+  .workshop-layout {
+    grid-template-columns: 1fr;
+  }
+  .workshop-archive {
+    width: 100%;
+  }
+}

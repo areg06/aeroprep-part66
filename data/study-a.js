@@ -35,7 +35,7 @@
       lesson(
         "1.1",
         "Units, ratios and percentages",
-        "Write a conversion as a fraction equal to one. To express 2.4 m in millimetres, multiply by 1,000 mm / 1 m. The metres cancel, leaving 2,400 mm. With an area or a volume, apply the conversion factor to every dimension.",
+        "A drawing gives the width of a panel as 2.4 m. A scale marked in millimetres would read 2,400 mm across that same panel. The number grows because each unit is smaller. Multiplying 2.4 m by 1,000 mm / 1 m shows how the metres cancel, leaving millimetres. For an area, convert both dimensions. For a volume, convert all three.",
         "Percentage change uses the original value as its denominator. A mass rising from 40 kg to 46 kg gains 6 kg. Dividing 6 by 40 gives 0.15, or a 15% increase. A subsequent 15% decrease starts from 46 kg, giving 39.1 kg.",
         "A square panel has an area of 0.12 m². How many cm² does it cover?",
         "1,200 cm². Each metre contributes a factor of 100, so one square metre contains 10,000 cm².",
@@ -51,7 +51,7 @@
       lesson(
         "1.3",
         "Right triangles and trigonometry",
-        "The hypotenuse is opposite the right angle. Name the opposite and adjacent sides relative to the angle in the question. Sine is opposite divided by hypotenuse, cosine is adjacent divided by hypotenuse, and tangent is opposite divided by adjacent.",
+        "The hypotenuse is opposite the right angle. Name the opposite and adjacent sides relative to the angle being studied. Sine is opposite divided by hypotenuse, cosine is adjacent divided by hypotenuse, and tangent is opposite divided by adjacent.",
         "A 2 m member at 30° above the horizontal has vertical component 2 × sin 30° = 1 m. The horizontal component is 2 × cos 30° ≈ 1.73 m. Both components must be shorter than the member for this angle.",
         "A right triangle has a 3 m rise and a 4 m horizontal run. What are the hypotenuse and the tangent of the angle to the horizontal?",
         "The hypotenuse is √(3² + 4²) = 5 m. The tangent is 3/4 = 0.75.",
@@ -268,7 +268,7 @@
         "7.1–7.3",
         "Workshop controls and measurement",
         "Tool control makes the whereabouts of tools and equipment traceable. Calibration compares a measuring instrument with an appropriate reference. Resolution is the smallest increment the instrument can display. Accuracy describes agreement with a reference under specified conditions.",
-        "A digital gauge may display 0.001 mm increments while having a much larger measurement uncertainty. In an exam scenario, distinguish the information supplied by a label, a calibration record and the instrument specification. Repeating a measurement can establish repeatability while leaving a systematic offset undetected.",
+        "A digital gauge may display 0.001 mm increments while having a much larger measurement uncertainty. The label identifies the instrument, the calibration record documents comparisons, and the specification describes its stated performance. Repeating a measurement can establish repeatability while leaving a systematic offset undetected.",
         "A gauge repeatedly reads 20.04 mm on a 20.00 mm reference. What do the repeated values suggest?",
         "They show good repeatability for those readings and a systematic positive difference of 0.04 mm from the reference.",
       ),

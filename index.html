@@ -1,27 +1,36 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
+    <script>
+      try {
+        if (localStorage.getItem("aeroprep.theme") === "light")
+          document.documentElement.dataset.theme = "light";
+      } catch {}
+    </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8fb" />
+    <meta name="theme-color" content="#10171f" />
     <meta
       name="description"
-      content="Prepare for EASA Part-66 B1 examinations with source-linked lessons, original practice questions and timed exam preparation."
+      content="Learn EASA Part-66 B1 aircraft maintenance with guided lessons, worked examples and interactive diagrams."
     />
-    <title>AeroPrep — Study dashboard</title>
+    <title>AeroPrep — Lesson reader</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="essay.css" />
+    <link rel="stylesheet" href="course.css" />
+    <link rel="stylesheet" href="concepts.css" />
+    <link rel="stylesheet" href="weekly.css" />
   </head>
   <body>
     <a class="skip" href="#main" data-act="skip">Skip to content</a>
     <aside id="sidebar" aria-label="Learning workspace">
-      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" /><span>AeroPrep</span></a>
+      <a class="brand" href="#learn"><img src="assets/mark.svg" alt="" /><span>AeroPrep</span></a>
       <div class="brand-tag">PART-66 LEARNING PLATFORM</div>
       <nav id="nav"></nav>
       <div class="side-bottom">
         <div class="track-label"><span class="live-dot"></span> ACTIVE LICENCE TRACK</div>
-        <button class="track-name" data-act="tracks" aria-label="Change licence track">
+        <button class="track-name" data-act="tracks" title="Change licence track">
           <span class="track-icon" data-icon="plane"></span
           ><span
             ><strong id="track-id">EASA B1.1</strong
@@ -44,9 +53,15 @@
         </button>
         <div class="crumb">
           <i data-icon="panels-top-left"></i><span>Workspace</span><b>/</b
-          ><strong id="crumb">Overview</strong>
+          ><strong id="crumb">Lesson reader</strong>
         </div>
         <div class="top-actions">
+          <button
+            class="icon-button theme-button"
+            id="theme-button"
+            data-act="theme"
+            aria-label="Use light reading theme"
+          ></button>
           <button class="search-trigger" data-act="search">
             <i data-icon="search"></i><span>Search workspace...</span><kbd>⌘ K</kbd></button
           ><button id="avatar" class="avatar" data-act="profile" aria-label="Study profile">S</button>
@@ -67,6 +82,19 @@
     <script src="data/catalog.js"></script>
     <script src="essay.js"></script>
     <script src="exam-plan.js"></script>
+    <script src="data/teaching-foundations.js"></script>
+    <script src="data/teaching-aircraft.js"></script>
+    <script src="data/glossary.js"></script>
+    <script src="concepts.js"></script>
+    <script src="weekly.js"></script>
+    <script src="course.js"></script>
     <script src="app.js"></script>
+    <script>
+      if (window.isSecureContext && "serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

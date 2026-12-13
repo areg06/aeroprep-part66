@@ -1,0 +1,121 @@
+[data-theme="dark"] .concept-figure {
+  --cf-ink: #e6e9f4;
+  --cf-accent: #c5adff;
+  --cf-green: #86dbc4;
+  --cf-edge: #988eac;
+  --cf-selected: #755b9b;
+  --cf-metal: #7b8292;
+  --cf-heat: #de9769;
+  --cf-mint: #31594e;
+  --cf-tint: #44375a;
+  --cf-neutral: #363846;
+  --cf-warm: #654a3d;
+  --cf-canvas: #252530;
+}
+.concept-figure {
+  border: 1px solid var(--line, #dbdce7);
+  border-radius: 14px;
+  background: var(--paper, #faf9fd);
+  margin: 24px 0;
+  overflow: hidden;
+  color: var(--ink, #252630);
+}
+.concept-figure figcaption {
+  padding: 17px 20px 8px;
+  font-size: 16px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.concept-figure .concept-view {
+  padding: 0 20px 16px;
+}
+.concept-figure .concept-canvas {
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+  display: block;
+  margin: 4px auto 9px;
+  border-radius: 8px;
+  background: var(--cf-canvas, #f4f2f9);
+  font:
+    12px "DM Sans",
+    Arial,
+    sans-serif;
+}
+.concept-figure .concept-result {
+  display: block;
+  color: var(--cf-accent, #4b386f);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.concept-figure .concept-detail {
+  color: var(--muted, #484b59);
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.concept-figure .concept-range,
+.concept-figure .concept-switches {
+  border-top: 1px solid var(--line, #dfdce8);
+  padding: 13px 20px;
+  background: var(--paper, #fff);
+}
+.concept-figure .concept-range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px;
+  font-weight: 600;
+  color: var(--ink, #444554);
+  font-size: 13px;
+}
+.concept-figure .concept-range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  accent-color: var(--violet, #6b4aba);
+  cursor: pointer;
+  margin: 0;
+  min-height: 21px;
+}
+.concept-figure .concept-range output {
+  color: var(--cf-accent, #553c88);
+  font-variant-numeric: tabular-nums;
+}
+.concept-figure .concept-switches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.concept-figure .concept-switches button {
+  border: 1px solid var(--line, #d4d0df);
+  border-radius: 6px;
+  background: var(--paper, #fff);
+  color: var(--ink, #464251);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.concept-figure .concept-switches button[aria-pressed="true"] {
+  background: var(--lilac, #e9e2f6);
+  border-color: var(--cf-edge, #ab98ce);
+  color: var(--cf-accent, #443067);
+  font-weight: 700;
+}
+.concept-figure input:focus-visible,
+.concept-figure button:focus-visible {
+  outline: 3px solid var(--violet, #6141bc);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .concept-figure figcaption {
+    padding: 14px 13px 7px;
+  }
+  .concept-figure .concept-view {
+    padding: 0 13px 13px;
+  }
+  .concept-figure .concept-switches,
+  .concept-figure .concept-range {
+    padding: 11px 13px;
+  }
+}

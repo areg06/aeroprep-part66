@@ -1,43 +1,46 @@
 # AeroPrep
 
-[Open the learning platform](https://areg06.github.io/aeroprep-part66/)
+[Start reading](https://areg06.github.io/aeroprep-part66/) · [Explore the learning path](https://areg06.github.io/aeroprep-part66/#overview) · [Open this week’s workshop](https://areg06.github.io/aeroprep-part66/#workshop)
 
-AeroPrep is an independent study workspace for EASA Part-66 B1 basic knowledge examinations. Choose a licence track in the sidebar to see its modules, study lessons, revision questions and exam requirements.
+AeroPrep is an independent course in aircraft maintenance for EASA Part-66 B1 learners. The reader opens directly to a lesson and remembers the last lesson visited on each track. A new learner starts with B1.1 turbine aeroplanes. The track selector also supports piston aeroplanes, turbine and piston helicopters, and eligible electric aeroplanes.
 
-| Track | Aircraft                                     |
-| ----- | -------------------------------------------- |
-| B1.1  | Turbine aeroplanes                           |
-| B1.2  | Piston aeroplanes                            |
-| B1.3  | Turbine helicopters                          |
-| B1.4  | Piston helicopters                           |
-| B1.E  | Electric aeroplanes with MTOM below 5,700 kg |
+## Learning
 
-## Studying
+The complete library contains 102 source-linked lessons across 16 modules. Each track shows its applicable modules. Lessons explain a principle, work through an example in three steps, and connect it to further reading. Nine interactive diagrams illustrate relationships such as area conversion, turning moments, electrical current and engine energy flow. The glossary defines 53 concepts with examples and links back to the relevant lessons.
 
-Open **Module library** to read a lesson, try its recall check, compare your answer with the model response and open its sources. **Question bank** provides original multiple-choice questions with immediate explanations. **Exam simulator** withholds explanations until scoring, allows flagged questions and enforces a time limit that continues across reloads.
+Use **Mark read & continue** to move through the course. **Learning path** groups the chapters into engineering foundations, maintenance principles and aircraft systems. Personal notes, bookmarks, reading progress and the theme preference are saved in the current browser. The theme control is in the top bar.
 
-The simulator includes original full-length practice papers in Mathematics, Electronic Fundamentals, Basic Aerodynamics, Human Factors and Aviation Legislation. Shorter timed drills are available for every applicable module. The Module 7 essay workspace provides two timed writing exercises with a key-point self-review.
+**Weekly workshop** presents a solved engineering example every Monday at 00:00 UTC. Eight authored topics rotate with calculated values. Previous weeks remain accessible through dated links. The cases are deterministic, so a past result can be reproduced offline.
 
-**Exam requirements** shows the official counts and durations for the selected track. **My progress** keeps session results and schedules missed items for spaced recall. The default track is B1.1.
+## Source material
 
-## Sources and scope
+The module map uses the August 2026 consolidated continuing airworthiness regulation. The chapters teach selected syllabus topics. Official licence requirements, knowledge levels and privileges are set out in Part-66. [Consolidated Regulation (EU) No 1321/2014](https://eur-lex.europa.eu/eli/reg/2014/1321/2026-08-07/eng)
 
-The module map uses the August 2026 consolidated continuing airworthiness regulation. Syllabus subjects, knowledge levels and basic examination requirements appear in Annex III, Appendices I and II. [EUR-Lex consolidated regulation](https://eur-lex.europa.eu/eli/reg/2014/1321/2026-08-07/eng)
+Technical lessons draw on FAA maintenance handbooks, NASA educational material and additional subject-specific sources cited in each lesson. The worked-example format follows educational guidance on instruction and learning. [FAA aviation handbooks](https://www.faa.gov/regulations_policies/handbooks_manuals/aviation) · [IES practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)
 
-The five full-length papers use the published topic distributions. Revision lessons cover selected concepts within each applicable module. Technical reading includes FAA handbooks and NASA educational material. Local study scores and essay checklists are for independent revision. Approved examinations, practical experience and the competent authority’s licensing process remain separate requirements. [EASA examination guidance](https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-continuing-airworthiness?erules-id=ERULES-1963177438-22314) · [EASA basic training guidance](https://www.easa.europa.eu/en/the-agency/faqs/basic-training)
+## Running locally
 
-Retrieval questions, worked examples and spaced review draw on research guidance from the Institute of Education Sciences. The one-, three- and seven-day review intervals are application scheduling choices. [IES practice guide](https://ies.ed.gov/ncee/wwc/PracticeGuide/1)
-
-## Local use
-
-Serve the repository root with any static web server. With Python installed, run the following command and visit port 8000 on localhost.
+The site uses static HTML, CSS and JavaScript. Serve the repository root and visit localhost on port 8000.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-The site uses plain HTML, CSS and browser JavaScript. GitHub Pages serves the main branch from the repository root. Assets and fonts are bundled locally. Progress, bookmarks and essay drafts are stored in the current browser and are cleared if its site data is deleted.
+After the browser finishes saving the course on HTTPS or localhost, its bundled lessons, diagrams, examples and images work offline. External reading links require a connection.
+
+## Publishing content
+
+Add chapters to the appropriate module in the teaching data files, preserving the order of published lessons so existing links and reading progress stay valid. Each addition includes its title, syllabus topic, source-linked explanation, worked example and takeaway.
+
+Validate the curriculum and regenerate the offline asset list before publishing a revision.
+
+```sh
+node scripts/check-course.mjs
+node scripts/build-offline.mjs
+```
+
+GitHub Actions checks the course data on pull requests and pushes to main. A successful main-branch check publishes the static site to GitHub Pages. Changes to the precached site produce a new offline release.
 
 ## Assets
 
-The photographic banners and module illustrations were generated with the built-in ImageGen tool. The banner briefs called for a turbofan in a dark maintenance hangar and a civil aircraft wing at twilight. The module cover briefs called for pastel technical ink drawings of the subjects in each module. The finished assets are in [assets](assets). DM Sans and Lucide licence texts are included alongside them.
+The photographic banners and module illustrations were generated with the built-in ImageGen tool. The banner briefs called for a turbofan in a dark maintenance hangar and a civil aircraft wing at twilight. Module cover briefs called for pastel technical ink drawings of each subject. [Bundled assets and licence texts](assets)

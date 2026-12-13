@@ -100,7 +100,7 @@
         "10.2 · Certifying staff",
         [
           "Part-66 B1 privileges include work on aircraft structure, powerplant, mechanical systems and electrical systems. For avionics systems the privilege covers work whose serviceability can be established by simple tests and which requires no troubleshooting.",
-          "Read an exam scenario for both conditions. A prescribed pass/fail check may give a clear serviceability result after an eligible task. A fault that calls for interpreting conflicting inputs to locate its source changes the nature of the work. Equipment location alone tells you little about the privilege involved.",
+          "Both the test required and the scope of the work matter. A prescribed pass/fail check may give a clear serviceability result after an eligible task. A fault that calls for interpreting conflicting inputs to locate its source changes the nature of the work. Equipment location alone tells you little about the privilege involved.",
         ],
         "A display test fails and the next step requires fault isolation across several avionics units. Does the B1 simple-test provision cover this fault isolation?",
         "No. Troubleshooting is outside that specific B1 avionics provision. The organisation must assign the work within the applicable privileges and authorisations.",

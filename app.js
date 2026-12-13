@@ -18,12 +18,14 @@ function paintIcons(root = document) {
   });
 }
 const modCode = (n) => "M" + String(n).padStart(2, "0");
-const lessons = { ...window.STUDY_A, ...window.STUDY_B, ...window.STUDY_C };
+const lessons = buildCourseLessons();
 const bank = [...window.QUESTIONS, ...window.EXTRA_QUESTIONS];
 const mocks = { 1: window.MATHS_MOCK, ...window.EXTRA_MOCKS, ...window.MAINTENANCE_MOCKS };
 const sharedKeys = {
   track: "B1.1",
   name: "Student",
+  reading: {},
+  notes: {},
   bookmarks: [],
   done: [],
   history: [],
@@ -73,7 +75,11 @@ const doneCount = (id) =>
 const moduleTotal = () => trackModules().reduce((sum, m) => sum + lessons[m.id].length, 0);
 const trackDone = () => trackModules().reduce((sum, m) => sum + doneCount(m.id), 0);
 const pages = {
-  overview: ["Overview", "layout-dashboard"],
+  learn: ["Lesson reader", "book-open"],
+  overview: ["Learning path", "list-checks"],
+  glossary: ["Concept glossary", "book-marked"],
+  workshop: ["Weekly workshop", "pencil-ruler"],
+  notes: ["My notebook", "notebook-pen"],
   modules: ["Module library", "library-big"],
   progress: ["My progress", "chart-no-axes-column-increasing"],
   practice: ["Question bank", "layers-3"],
@@ -83,11 +89,11 @@ const pages = {
   plan: ["Exam requirements", "clipboard-list"],
 };
 const navGroups = [
-  ["Workspace", ["overview", "modules", "progress"]],
-  ["Exam preparation", ["practice", "exam", "plan"]],
-  ["Resources", ["bookmarks", "references"]],
+  ["Course", ["learn", "overview", "modules", "workshop", "glossary"]],
+  ["My workspace", ["progress", "notes", "bookmarks"]],
+  ["Resources", ["references"]],
 ];
-const route = () => (location.hash.slice(1) || "overview").split("/");
+const route = () => (location.hash.slice(1) || "learn").split("/");
 const header = (title, desc, action = "") =>
   '<div class="page-heading"><div><h1>' +
   esc(title) +
@@ -220,8 +226,8 @@ function card(m) {
     icon("book-open") +
     lessons[m.id].length +
     " lessons<i>·</i>" +
-    libraryFor(m.id).length +
-    ' questions<span class="last-arrow">' +
+    doneCount(m.id) +
+    ' read<span class="last-arrow">' +
     icon("arrow-up-right") +
     '</span></span></div></a><button class="bookmark ' +
     (saved ? "saved" : "") +
@@ -235,84 +241,6 @@ function card(m) {
     '">' +
     icon("bookmark") +
     "</button></article>"
-  );
-}
-function toolRow(id, sub, color) {
-  return (
-    '<a class="tool-row" href="#' +
-    id +
-    '">' +
-    box(pages[id][1], color) +
-    "<span><strong>" +
-    pages[id][0] +
-    "</strong><small>" +
-    esc(sub) +
-    "</small></span>" +
-    icon("chevron-right") +
-    "</a>"
-  );
-}
-function overview() {
-  const count = trackModules().length,
-    chosen = tracks[state.track].modules.includes(15) ? 15 : 8;
-  const featured = moduleBy(chosen);
-  const heroCopy = {
-    8: "Study the forces, airflow and stability that shape an aircraft’s flight.",
-    15: "Explore engine construction, operation and the flow of energy through a turbine.",
-  };
-  const date =
-    '<span class="date-pill">' +
-    icon("calendar-days") +
-    dateFormat(new Date(), { weekday: "short", day: "numeric", month: "short", year: "numeric" }) +
-    "</span>";
-  return (
-    header(
-      "Study dashboard",
-      "Your learning workspace for EASA Part-66 " + state.track + " exam preparation.",
-      date,
-    ) +
-    '<div class="features"><section class="hero ' +
-    (chosen === 8 ? "aero-hero" : "") +
-    '"><div class="hero-content"><span class="hero-tag">' +
-    icon("sparkles") +
-    'Module spotlight</span><div class="hero-kicker">Module ' +
-    String(chosen).padStart(2, "0") +
-    " &nbsp;/&nbsp; " +
-    (chosen === 15 ? "Powerplant" : "Flight principles") +
-    "</div><h2>" +
-    featured.title +
-    '</h2><p class="hero-desc">' +
-    heroCopy[chosen] +
-    "</p>" +
-    link("module/" + chosen, "Explore module", "hero-btn") +
-    '</div></section><section class="toolkit"><h2>Study toolkit</h2>' +
-    toolRow("practice", "Practice with explanations", "purple") +
-    toolRow("exam", "Train under exam conditions", "mint") +
-    toolRow("bookmarks", "Revisit your saved modules", "orange") +
-    "</section></div>" +
-    '<div class="stat-strip">' +
-    stat("library-big", count, "Syllabus modules") +
-    stat("layers-3", libraryFor(0).length, "Practice questions") +
-    stat("target", "75%", "Exam pass mark") +
-    stat("clock-3", "75 sec", "Time per MCQ") +
-    "</div>" +
-    section("Module library", count + " modules", link("modules", "View all modules", "text-link")) +
-    '<div class="cards">' +
-    trackModules().slice(0, 3).map(card).join("") +
-    "</div>" +
-    '<section class="below">' +
-    section("Your study progress") +
-    '<div class="progress-card">' +
-    box("chart-no-axes-column-increasing", "purple") +
-    '<div class="grow"><h3>' +
-    trackDone() +
-    " of " +
-    moduleTotal() +
-    ' lessons completed</h3><div class="bar"><span style="width:' +
-    Math.round((trackDone() * 100) / moduleTotal()) +
-    '%"></span></div></div>' +
-    link("progress", "View progress", "secondary") +
-    "</div></section>"
   );
 }
 let libraryQuery = "",
@@ -334,7 +262,7 @@ function modulesPage() {
   return (
     header(
       "Module library",
-      "Explore the knowledge modules for " + state.track + " · " + tracks[state.track].name + ".",
+      "Browse the guided lessons for " + state.track + " · " + tracks[state.track].name + ".",
     ) +
     '<div class="toolbar"><input id="module-search" aria-label="Search modules" type="search" class="field" placeholder="Search modules..." value="' +
     esc(libraryQuery) +
@@ -345,98 +273,6 @@ function modulesPage() {
     '</select></div><div class="cards" id="module-cards">' +
     libraryCards() +
     "</div>"
-  );
-}
-function modulePage(id, idx) {
-  const m = trackModules().find((m) => m.id === id);
-  if (!m) return missing();
-  const all = lessons[id],
-    i = Number.isInteger(idx) && idx >= 0 && idx < all.length ? idx : 0,
-    l = all[i],
-    done = state.done.includes(codeKey(id, i)),
-    saved = state.bookmarks.includes(id);
-  return (
-    header(
-      m.title,
-      "Module " +
-        String(id).padStart(2, "0") +
-        " · " +
-        state.track +
-        " · " +
-        all.length +
-        " study lessons",
-      '<button class="secondary" data-act="bookmark" data-id="' +
-        id +
-        '">' +
-        icon("bookmark") +
-        (saved ? "Bookmarked" : "Bookmark module") +
-        "</button>",
-    ) +
-    '<div class="lesson-layout"><aside class="lesson-nav"><h2>Module lessons</h2>' +
-    all
-      .map(
-        (v, j) =>
-          '<a href="#module/' +
-          id +
-          "/" +
-          j +
-          '" class="' +
-          (i === j ? "selected" : "") +
-          '"><span class="lesson-num">' +
-          (state.done.includes(codeKey(id, j)) ? icon("check") : String(j + 1).padStart(2, "0")) +
-          "</span>" +
-          esc(v.title) +
-          "</a>",
-      )
-      .join("") +
-    '<a href="#practice/' +
-    id +
-    '">' +
-    icon("layers-3") +
-    'Practice this module</a></aside><article class="reading"><div class="eyebrow">LESSON ' +
-    (i + 1) +
-    " OF " +
-    all.length +
-    " &nbsp;·&nbsp; " +
-    esc(l.topic) +
-    "</div><h2>" +
-    esc(l.title) +
-    "</h2>" +
-    l.body.map((p) => "<p>" + esc(p) + "</p>").join("") +
-    '<div class="recall"><h3>' +
-    icon("lightbulb") +
-    "Recall check</h3><p>" +
-    esc(l.check) +
-    "</p><details><summary>Show model answer</summary><p>" +
-    esc(l.answer) +
-    '</p></details></div><div class="sources"><span class="eyebrow">SOURCE READING</span>' +
-    l.sources
-      .map(
-        (s) =>
-          '<a href="' +
-          esc(s.url) +
-          '" target="_blank" rel="noopener">' +
-          esc(s.title) +
-          " " +
-          icon("arrow-up-right") +
-          "</a>",
-      )
-      .join("") +
-    '</div><div class="actions"><button class="' +
-    (done ? "secondary" : "primary") +
-    '" data-act="complete" data-id="' +
-    id +
-    '" data-index="' +
-    i +
-    '">' +
-    icon(done ? "check-check" : "check") +
-    (done ? "Completed" : "Mark complete") +
-    "</button>" +
-    link(
-      i + 1 < all.length ? "module/" + id + "/" + (i + 1) : "practice/" + id,
-      i + 1 < all.length ? "Next lesson" : "Practice questions",
-    ) +
-    "</div></article></div>"
   );
 }
 function bookmarksPage() {
@@ -457,10 +293,11 @@ function refPage() {
   return (
     header(
       "Reference library",
-      "Official requirements, technical reading and the research behind your study tools.",
+      "Go deeper with the handbooks, regulations and educational sources used in the course.",
     ) +
     '<div class="ref-list">' +
     references
+      .filter((source) => ![references[1], references[2]].includes(source))
       .map(
         (r) =>
           '<a class="reference-card" href="' +
@@ -476,7 +313,7 @@ function refPage() {
           "</span></a>",
       )
       .join("") +
-    '</div><div class="notice">AeroPrep is an independent revision resource. Use the current Part-66 syllabus and your examining organisation’s guidance for the complete requirements. Approved examinations, applicable experience and licensing decisions are handled by the relevant organisations.</div>'
+    '</div><div class="notice">AeroPrep teaches selected Part-66 knowledge topics. The current regulatory syllabus defines the full scope of each licence track. Use approved maintenance data for work on an actual aircraft.</div>'
   );
 }
 function reviewSchedule() {
@@ -499,83 +336,6 @@ function reviewSchedule() {
     });
   }
   return [...queue].map(([key, value]) => ({ key, ...value })).sort((a, b) => a.due - b.due);
-}
-function reviewPanel() {
-  const queue = reviewSchedule(),
-    due = queue.filter((x) => x.due <= Date.now());
-  return (
-    '<section class="panel"><div class="eyebrow">RETRIEVAL PRACTICE</div><h2 style="margin:8px 0">Spaced review</h2><p class="muted">' +
-    (due.length
-      ? due.length + " questions are due for another attempt."
-      : queue.length
-        ? "Your next review is due " + dateFormat(queue[0].due) + "."
-        : "Missed questions from completed sessions appear here for another attempt.") +
-    '</p><p class="muted" style="font-size:12px;margin:8px 0">Revisit missed items after one day. Successful scheduled recalls extend the interval to three days and then seven days.</p>' +
-    (due.length
-      ? '<button class="primary" data-act="spaced">Review due questions ' +
-        icon("arrow-right") +
-        "</button>"
-      : "") +
-    "</section>"
-  );
-}
-function progressPage() {
-  const hist = state.history.filter((h) => h.track === state.track),
-    answered = hist.reduce((a, h) => a + h.answers.filter((x) => x !== null).length, 0),
-    correct = hist.reduce((a, h) => a + h.score, 0);
-  return (
-    header("My progress", "Lesson completion and practice results saved in this browser.") +
-    '<div class="stat-strip">' +
-    stat("check-check", trackDone(), "Lessons completed") +
-    stat("history", hist.length, "Sessions finished") +
-    stat("layers-3", answered, "Questions answered") +
-    stat("target", answered ? Math.round((correct / answered) * 100) + "%" : "—", "Answer accuracy") +
-    '</div><div class="two-col"><section class="panel"><h2>Module progress</h2>' +
-    trackModules()
-      .map(
-        (m) =>
-          '<a href="#module/' +
-          m.id +
-          '" class="module-progress"><span>' +
-          esc(m.title) +
-          '</span><div class="bar"><span style="width:' +
-          (doneCount(m.id) / lessons[m.id].length) * 100 +
-          '%"></span></div><span class="meta">' +
-          doneCount(m.id) +
-          " / " +
-          lessons[m.id].length +
-          "</span></a>",
-      )
-      .join("") +
-    '</section><div class="stack">' +
-    reviewPanel() +
-    '<section class="panel"><h2>Session history</h2>' +
-    (hist.length
-      ? hist
-          .slice()
-          .reverse()
-          .map(
-            (h) =>
-              '<a class="history-row" href="#result/' +
-              h.id +
-              '"><span><b>' +
-              quizLabel(h) +
-              "</b><small>" +
-              esc(sessName(h)) +
-              " · " +
-              dateFormat(h.date) +
-              "</small></span><span>" +
-              h.score +
-              "/" +
-              h.items.length +
-              " " +
-              icon("chevron-right") +
-              "</span></a>",
-          )
-          .join("")
-      : '<p class="muted section-gap">Finish a practice session to see your score and review your answers here.</p>') +
-    "</section></div></div>"
-  );
 }
 function missing() {
   return (
@@ -720,7 +480,7 @@ function startRequest(mode, module, keys) {
       "Replace active session?",
       "<p>Your active " +
         esc(quizLabel(state.session).toLowerCase()) +
-        ' will close and its current answers will be scored. Your completed sessions stay in My progress.</p><div class="actions"><button class="secondary" data-act="close">Keep studying</button><button class="primary" data-act="replace">Score and replace</button></div>',
+        ' will close and its current answers will be scored. You can revisit the result in Session history.</p><div class="actions"><button class="secondary" data-act="close">Keep studying</button><button class="primary" data-act="replace">Score and replace</button></div>',
     );
     return;
   }
@@ -876,7 +636,7 @@ function resultPage(id) {
         s.id +
         '">Practice missed questions</button>'
       : "") +
-    link("progress", "My progress") +
+    link("results", "Session history") +
     '</div></div><div class="panel"><h2>Answer review</h2>' +
     s.items
       .map((key, i) => {
@@ -914,7 +674,7 @@ function remaining(deadline) {
 }
 function tick() {
   const s = state.session;
-  if (!s?.deadline) return;
+  if (!s?.deadline || !["exam", "practice", "session", "result"].includes(route()[0])) return;
   if (Date.now() >= s.deadline) {
     const onSession = route()[0] === "session";
     if (onSession && dialog.open) dialog.close();
@@ -927,9 +687,9 @@ function tick() {
 }
 const footer = () =>
   "<footer><span>AeroPrep · Independent Part-66 study platform</span>" +
-  link("references", "Sources & exam standards", "text-link", "external-link") +
+  link("references", "Course sources", "text-link", "external-link") +
   "</footer>";
-function renderPage() {
+function renderPage(remember = true) {
   const [p, a, b] = route();
   const routedSession =
     p === "session" ? state.session : p === "result" ? state.history.find((h) => h.id === a) : null;
@@ -940,13 +700,13 @@ function renderPage() {
   const active = pages[p]
     ? p
     : p === "module"
-      ? "modules"
+      ? "learn"
       : ["essay", "examfull", "examdrill"].includes(p)
         ? "exam"
         : p === "session" && state.session?.mode === "practice"
           ? "practice"
-          : p === "result"
-            ? "progress"
+          : ["result", "results"].includes(p)
+            ? "exam"
             : p === "session"
               ? "exam"
               : "overview";
@@ -954,17 +714,32 @@ function renderPage() {
   document.body.classList.remove("nav-open");
   syncDrawer();
   $("#crumb").textContent = pages[active][0];
-  document.title = (p === "overview" ? "Study dashboard" : pages[active][0]) + " · AeroPrep";
+  document.title = pages[active][0] + " · AeroPrep";
   let html;
   switch (p) {
+    case "learn": {
+      const { id, index } = resumeLesson();
+      history.replaceState(null, "", "#" + lessonHref({ id, index }));
+      html = modulePage(id, index, remember);
+      break;
+    }
+    case "glossary":
+      html = glossaryPage();
+      break;
+    case "workshop":
+      html = window.weeklyWorkshopPage(a);
+      break;
+    case "notes":
+      html = notebookPage();
+      break;
     case "overview":
-      html = overview();
+      html = learningPathPage();
       break;
     case "modules":
       html = modulesPage();
       break;
     case "module":
-      html = modulePage(Number(a), Number(b) || 0);
+      html = modulePage(Number(a), Number(b) || 0, remember);
       break;
     case "bookmarks":
       html = bookmarksPage();
@@ -974,7 +749,37 @@ function renderPage() {
       break;
     case "practice":
     case "exam":
-      html = studySetup(p, Number(a));
+      html =
+        studySetup(p, Number(a)) +
+        '<div class="section-gap">' +
+        link("results", "Session history", "text-link") +
+        "</div>";
+      break;
+    case "results":
+      html =
+        header("Session history", state.track + " · Saved assessment sessions") +
+        ('<section class="panel">' +
+          (state.history
+            .filter((h) => h.track === state.track)
+            .reverse()
+            .map(
+              (h) =>
+                '<a class="history-row" href="#result/' +
+                h.id +
+                '"><span>' +
+                esc(quizLabel(h)) +
+                " · " +
+                esc(sessName(h)) +
+                "<small>" +
+                dateFormat(h.date) +
+                "</small></span><b>" +
+                h.score +
+                " / " +
+                h.items.length +
+                "</b></a>",
+            )
+            .join("") || "<p>No sessions saved on this track.</p>") +
+          "</section>");
       break;
     case "progress":
       html = progressPage();
@@ -1019,12 +824,14 @@ function modal(title, body) {
 }
 function searchResults(query) {
   const entries = [
-    ...Object.entries(pages).map(([href, [title, symbol]]) => ({
-      href,
-      title,
-      symbol,
-      sub: "Workspace",
-    })),
+    ...navGroups
+      .flatMap(([, items]) => items)
+      .map((href) => ({
+        href,
+        title: pages[href][0],
+        symbol: pages[href][1],
+        sub: "Workspace",
+      })),
     ...trackModules().flatMap((m) => [
       { href: "module/" + m.id, title: m.title, symbol: m.icon, sub: modCode(m.id) + " · Module" },
       ...lessons[m.id].map((l, i) => ({
@@ -1061,7 +868,7 @@ function searchResults(query) {
 function openSearch() {
   modal(
     "Search workspace",
-    '<input id="search-input" class="field" type="search" placeholder="Search modules, lessons and tools..." aria-label="Search workspace"><div class="search-results" id="search-results">' +
+    '<input id="search-input" class="field" type="search" placeholder="Search lessons, modules and resources..." aria-label="Search workspace"><div class="search-results" id="search-results">' +
       searchResults("") +
       "</div>",
   );
@@ -1156,7 +963,7 @@ document.addEventListener("click", (e) => {
       libraryGroup = "All subjects";
       persist();
       dialog.close();
-      go("overview");
+      go("learn");
       return;
     case "bookmark": {
       const had = state.bookmarks.includes(id);
@@ -1164,6 +971,23 @@ document.addEventListener("click", (e) => {
       persist();
       renderPage();
       toast(had ? "Bookmark removed" : "Module saved to bookmarks");
+      return;
+    }
+    case "read-next": {
+      const key = codeKey(id, i);
+      if (!state.done.includes(key)) state.done.push(key);
+      const next = neighbourLesson(id, i, 1);
+      persist();
+      if (next) go(lessonHref(next));
+      else go("overview");
+      return;
+    }
+    case "theme": {
+      const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(theme);
+      try {
+        localStorage.setItem("aeroprep.theme", theme);
+      } catch {}
       return;
     }
     case "complete": {
@@ -1253,9 +1077,20 @@ document.addEventListener("input", (e) => {
     $("#module-cards").innerHTML = libraryCards();
   }
   if (e.target.id === "search-input") $("#search-results").innerHTML = searchResults(e.target.value);
+  if (e.target.id === "glossary-query") updateGlossary();
+  if (e.target.id === "lesson-note") {
+    const key = e.target.dataset.key;
+    if (e.target.value.trim()) state.notes[key] = e.target.value;
+    else delete state.notes[key];
+    persist();
+    $("#note-status").textContent = storageFailed ? "Held in this tab" : "Saved in this browser";
+  }
 });
 document.addEventListener("change", (e) => {
   switch (e.target.id) {
+    case "glossary-module":
+      updateGlossary();
+      break;
     case "library-group":
       libraryGroup = e.target.value;
       $("#module-cards").innerHTML = libraryCards();
@@ -1320,10 +1155,11 @@ window.addEventListener("hashchange", () => {
   tick();
 });
 window.addEventListener("storage", (e) => {
+  if (e.key === "aeroprep.theme" && e.newValue) applyTheme(e.newValue);
   if (e.key === storageKey && e.newValue) {
     try {
       state = { ...sharedKeys, ...JSON.parse(e.newValue) };
-      renderPage();
+      if (document.activeElement?.id !== "lesson-note") renderPage(false);
     } catch {}
   }
 });
@@ -1337,6 +1173,7 @@ mobile.addEventListener("change", () => {
   document.body.classList.remove("nav-open");
   syncDrawer();
 });
+applyTheme(document.documentElement.dataset.theme);
 paintIcons();
 renderPage();
 tick();
