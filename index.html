@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8fb" />
+    <meta
+      name="description"
+      content="Prepare for EASA Part-66 B1 examinations with source-linked lessons, original practice questions and timed exam preparation."
+    />
+    <title>AeroPrep — Study dashboard</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="essay.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main" data-act="skip">Skip to content</a>
+    <aside id="sidebar" aria-label="Learning workspace">
+      <a class="brand" href="#overview"><img src="assets/mark.svg" alt="" /><span>AeroPrep</span></a>
+      <div class="brand-tag">PART-66 LEARNING PLATFORM</div>
+      <nav id="nav"></nav>
+      <div class="side-bottom">
+        <div class="track-label"><span class="live-dot"></span> ACTIVE LICENCE TRACK</div>
+        <button class="track-name" data-act="tracks" aria-label="Change licence track">
+          <span class="track-icon" data-icon="plane"></span
+          ><span
+            ><strong id="track-id">EASA B1.1</strong
+            ><small id="track-name">Turbine aeroplanes</small></span
+          ><i data-icon="chevron-down"></i>
+        </button>
+      </div>
+    </aside>
+    <button class="scrim" aria-label="Close navigation" data-act="menu"></button>
+    <div class="shell">
+      <header class="topbar">
+        <button
+          class="menu icon-button"
+          data-act="menu"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="sidebar"
+        >
+          <i data-icon="menu"></i>
+        </button>
+        <div class="crumb">
+          <i data-icon="panels-top-left"></i><span>Workspace</span><b>/</b
+          ><strong id="crumb">Overview</strong>
+        </div>
+        <div class="top-actions">
+          <button class="search-trigger" data-act="search">
+            <i data-icon="search"></i><span>Search workspace...</span><kbd>⌘ K</kbd></button
+          ><button id="avatar" class="avatar" data-act="profile" aria-label="Study profile">S</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="icons.js"></script>
+    <script src="data/study-a.js"></script>
+    <script src="data/study-b.js"></script>
+    <script src="data/questions.js"></script>
+    <script src="data/maths.js"></script>
+    <script src="data/other-tracks.js"></script>
+    <script src="data/extra-mocks.js"></script>
+    <script src="data/maintenance-mocks.js"></script>
+    <script src="data/catalog.js"></script>
+    <script src="essay.js"></script>
+    <script src="exam-plan.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
