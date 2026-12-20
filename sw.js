@@ -9,6 +9,11 @@ const releaseCache = cachePrefix + version;
 const indexURL = new URL("index.html", scope).href;
 const assets = new Map(files.map((file) => [new URL(file.path, scope).href, file.integrity]));
 
+// Opening latest.html explicitly requests the new release, even with another tab open.
+self.addEventListener("message", (event) => {
+  if (event.data === "activate-release") event.waitUntil(self.skipWaiting());
+});
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     (async () => {
@@ -32,7 +37,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     (async () => {
-      // Activation naturally waits for readers using the earlier release to close.
+      // Normal background updates wait for readers using the earlier release to close.
       const keys = await caches.keys();
       await Promise.all(
         keys

@@ -30,17 +30,25 @@ const sharedKeys = {
   done: [],
   history: [],
   session: null,
+  dates: {},
+  cards: {},
+  log: [],
+  saved: [],
+  savedVideos: [],
+  watchedVideos: [],
+  goal: 20,
 };
-const storageKey = "aeroprep.workspace.v1";
-let state = { ...sharedKeys };
+let storageKey = "aeroprep.workspace.v1";
+let state = { ...structuredClone(sharedKeys) };
 try {
-  state = { ...sharedKeys, ...JSON.parse(localStorage.getItem(storageKey) || "{}") };
+  state = { ...structuredClone(sharedKeys), ...JSON.parse(localStorage.getItem(storageKey) || "{}") };
 } catch {}
 if (!tracks[state.track]) state.track = "B1.1";
 let storageFailed = false;
 function persist() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state));
+    window.syncProgress?.(state);
   } catch {
     if (!storageFailed) {
       storageFailed = true;
@@ -59,41 +67,51 @@ function toast(message) {
     t.textContent = "";
   }, 2700);
 }
-const trackModules = () =>
-  catalog.filter((m) => m.id <= 10 || tracks[state.track].modules.includes(m.id));
+const trackModules = () => catalog.filter((m) => inTrack(m.id, state.track));
 const moduleBy = (id) => catalog.find((m) => m.id === Number(id));
-const libraryFor = (id, track = state.track) =>
-  bank.filter(
-    (q) =>
-      (!id || q.module === id) &&
-      (q.module <= 10 || tracks[track].modules.includes(q.module)) &&
-      (!q.tracks || q.tracks.includes(track)),
-  );
 const codeKey = (m, i) => m + "-" + i;
 const doneCount = (id) =>
   (lessons[id] || []).filter((_, i) => state.done.includes(codeKey(id, i))).length;
 const moduleTotal = () => trackModules().reduce((sum, m) => sum + lessons[m.id].length, 0);
 const trackDone = () => trackModules().reduce((sum, m) => sum + doneCount(m.id), 0);
 const pages = {
+  dashboard: ["Dashboard", "layout-dashboard"],
+  progress: ["My progress", "chart-no-axes-column-increasing"],
+  reading: ["Reading progress", "book-open"],
   learn: ["Lesson reader", "book-open"],
   overview: ["Learning path", "list-checks"],
-  glossary: ["Concept glossary", "book-marked"],
+  glossary: ["Glossary", "book-marked"],
   workshop: ["Weekly workshop", "pencil-ruler"],
   notes: ["My notebook", "notebook-pen"],
-  modules: ["Module library", "library-big"],
-  progress: ["My progress", "chart-no-axes-column-increasing"],
+  modules: ["Modules", "library-big"],
   practice: ["Question bank", "layers-3"],
-  exam: ["Exam simulator", "timer"],
+  exam: ["Mock exams", "timer"],
+  essay: ["Essay practice", "notebook-pen"],
+  cards: ["Flashcards", "cards"],
+  study: ["Study notes", "book-open"],
+  videos: ["Video lessons", "video"],
+  weak: ["Weak areas", "target"],
   bookmarks: ["Bookmarks", "bookmark"],
-  references: ["Reference library", "book-marked"],
+  references: ["Sources", "book-marked"],
   plan: ["Exam requirements", "clipboard-list"],
+  handbook: ["Handbook", "library"],
+  log: ["Logbook", "notebook-text"],
+  fleet: ["Aircraft types", "plane"],
+  resources: ["Resources", "folder-open"],
+  uk: ["UK Part-66", "book-marked"],
+  refreshers: ["Maintenance refreshers", "wrench"],
+  forum: ["Q&A forum", "forum"],
+  rankings: ["Rankings", "trophy"],
+  results: ["Session history", "history"],
 };
-const navGroups = [
-  ["Course", ["learn", "overview", "modules", "workshop", "glossary"]],
-  ["My workspace", ["progress", "notes", "bookmarks"]],
-  ["Resources", ["references"]],
+const groups = () => [
+  ["", ["dashboard", "progress", "bookmarks"]],
+  ["Study", ["modules", "study", "videos", "cards", "fleet"]],
+  ["Practice", ["practice", "exam", "essay", "weak"]],
+  ["Tools", ["log", "resources"]],
+  ...(window.accountsAvailable ? [["Community", ["forum", "rankings"]]] : []),
 ];
-const route = () => (location.hash.slice(1) || "learn").split("/");
+const route = () => (location.hash.slice(1) || "dashboard").split("/");
 const header = (title, desc, action = "") =>
   '<div class="page-heading"><div><h1>' +
   esc(title) +
@@ -144,10 +162,16 @@ const empty = (title, info, path, action, symbol = "bookmark") =>
   link(path, action, "primary") +
   "</div>";
 const quizLabel = (s) =>
-  s.mode === "practice" ? "Question practice" : s.mode === "full" ? "Full-length mock" : "Timed drill";
+  ({
+    practice: "Question practice",
+    full: "Full-length mock",
+    drill: "Timed drill",
+    daily: "Daily challenge",
+    diagnostic: "Readiness check",
+  })[s.mode];
 const sessName = (s) => (s.module ? moduleBy(s.module).title : "Mixed modules");
 function nav(active) {
-  $("#nav").innerHTML = navGroups
+  $("#nav").innerHTML = groups()
     .map(
       ([name, items]) =>
         '<div class="nav-group"><h2>' +
@@ -171,11 +195,14 @@ function nav(active) {
         "</div>",
     )
     .join("");
+  $("#profile-label").textContent =
+    window.currentAccount && state.name === "Student" ? window.currentAccount.username : state.name;
+  $("#streak-text").textContent = activity().streak + " day streak";
   $("#track-id").textContent = "EASA " + state.track;
   $("#track-name").textContent = tracks[state.track].name;
   $("#avatar").textContent =
-    state.name
-      .trim()
+    $("#profile-label")
+      .textContent.trim()
       .split(/\s+/)
       .map((w) => w[0])
       .slice(0, 2)
@@ -206,42 +233,14 @@ function section(title, tag = "", action = "") {
 }
 function card(m) {
   const saved = state.bookmarks.includes(m.id),
-    i = (m.id - 1) % 4;
-  return (
-    '<article class="module-card"><a href="#module/' +
-    m.id +
-    '"><div class="module-art art-' +
-    i +
-    '"><span class="module-code">MODULE ' +
-    String(m.id).padStart(2, "0") +
-    "</span>" +
-    '<img src="assets/module-' +
-    m.id +
-    '.webp" alt="">' +
-    '</div><div class="module-body"><h3>' +
-    esc(m.title) +
-    "</h3><p>" +
-    esc(m.description) +
-    '</p><span class="meta">' +
-    icon("book-open") +
-    lessons[m.id].length +
-    " lessons<i>·</i>" +
-    doneCount(m.id) +
-    ' read<span class="last-arrow">' +
-    icon("arrow-up-right") +
-    '</span></span></div></a><button class="bookmark ' +
-    (saved ? "saved" : "") +
-    '" data-act="bookmark" data-id="' +
-    m.id +
-    '" aria-pressed="' +
-    saved +
-    '" aria-label="' +
-    (saved ? "Remove bookmark for " : "Bookmark ") +
-    esc(m.title) +
-    '">' +
-    icon("bookmark") +
-    "</button></article>"
-  );
+    total = lessons[m.id].length,
+    done = doneCount(m.id);
+  const count = questionStats(poolFor(m.id)).authored;
+  return `<article class="module-card mod-${m.id}"><a href="#study/${m.id}">
+    <div class="module-art art-${(m.id - 1) % 4}"><span class="module-code">M${String(m.id).padStart(2, "0")}</span><img src="assets/module-${m.art || m.id}.webp" alt=""></div>
+    <div class="module-body"><h3>${esc(m.title)}</h3><div class="meta">${total} lessons <i>·</i> ${count} questions</div>
+    <div class="module-meter">${progressBar(done, total)}<span>${Math.round((done / total) * 100)}%</span></div></div></a>
+    <button class="bookmark ${saved ? "saved" : ""}" data-act="bookmark" data-id="${m.id}" aria-pressed="${saved}" aria-label="${saved ? "Remove bookmark for" : "Bookmark"} ${esc(m.title)}">${icon("bookmark")}</button></article>`;
 }
 let libraryQuery = "",
   libraryGroup = "All subjects";
@@ -278,7 +277,9 @@ function modulesPage() {
 function bookmarksPage() {
   const list = trackModules().filter((m) => state.bookmarks.includes(m.id));
   return (
-    header("Bookmarks", "Your saved modules for the " + state.track + " track.") +
+    header("Bookmarks", "Saved questions, videos and modules for " + state.track + ".") +
+    savedVideoList() +
+    savedQuestions() +
     (list.length
       ? '<div class="cards">' + list.map(card).join("") + "</div>"
       : empty(
@@ -297,7 +298,6 @@ function refPage() {
     ) +
     '<div class="ref-list">' +
     references
-      .filter((source) => ![references[1], references[2]].includes(source))
       .map(
         (r) =>
           '<a class="reference-card" href="' +
@@ -347,105 +347,12 @@ const allItems = new Map();
 bank.forEach((q, i) => allItems.set("q" + i, q));
 for (const [m, items] of Object.entries(mocks))
   items.forEach((q, i) => allItems.set("m" + m + "q" + i, q));
+extendBank(allItems);
 const itemKeys = new Map([...allItems].map(([k, v]) => [v, k]));
 const opt = (val, label, sel = false) =>
   '<option value="' + esc(val) + '" ' + (sel ? "selected" : "") + ">" + esc(label) + "</option>";
-let form = { module: 0, kind: "drill", count: 8 };
-function examCount(id) {
-  if (id === 11 && state.track !== "B1.1") return 100;
-  if (id === 17 && state.track === "B1.E") return null;
-  return moduleBy(id)?.exam;
-}
-function studySetup(type, id) {
-  const isExam = type === "exam";
-  if (id && trackModules().some((m) => m.id === id)) form.module = id;
-  if (!trackModules().some((m) => m.id === form.module)) form.module = 0;
-  const isFull = isExam && form.kind === "full",
-    mods = trackModules().filter((m) => !isFull || mocks[m.id]);
-  if (isFull && !mocks[form.module]) form.module = 1;
-  const qty = isFull ? mocks[form.module].length : libraryFor(form.module).length;
-  const sizes = [...new Set([4, 8, 16, 24, 32].filter((x) => x <= qty).concat(qty))].sort(
-    (a, b) => a - b,
-  );
-  let count = isFull ? qty : sizes.includes(form.count) ? form.count : qty;
-  return (
-    header(
-      isExam ? "Exam simulator" : "Question bank",
-      isExam
-        ? "Build exam technique with timed module practice and full-length mock papers."
-        : "Practice retrieval with original questions and worked explanations.",
-    ) +
-    (state.session
-      ? '<div class="panel session-top"><div><b>Session in progress</b><div class="muted">' +
-        esc(quizLabel(state.session) + " · " + sessName(state.session) + " · " + state.session.track) +
-        "</div></div>" +
-        link("session", "Resume", "secondary") +
-        "</div>"
-      : "") +
-    '<div class="two-col"><section class="panel setup"><h2>' +
-    (isExam ? "Configure an exam" : "Build a practice session") +
-    "</h2>" +
-    (isExam
-      ? '<label for="setup-kind">Exam format</label><select id="setup-kind">' +
-        opt("drill", "Timed drill", !isFull) +
-        opt("full", "Full-length module mock", isFull) +
-        "</select>"
-      : "") +
-    '<label for="setup-module">Study module</label><select id="setup-module">' +
-    (!isFull ? opt(0, "All modules · " + state.track, form.module === 0) : "") +
-    mods.map((m) => opt(m.id, modCode(m.id) + " · " + m.title, form.module === m.id)).join("") +
-    "</select>" +
-    '<label for="setup-count">Questions per session</label><select id="setup-count" ' +
-    (isFull ? "disabled" : "") +
-    ">" +
-    (isFull
-      ? opt(qty, qty + " questions", true)
-      : sizes.map((n) => opt(n, n + " questions", n === count)).join("")) +
-    "</select>" +
-    '<div class="notice">' +
-    (isExam
-      ? isFull
-        ? "This original mock matches the published module length and topic distribution."
-        : "This drill uses a revision sample. " +
-          (form.module
-            ? examCount(form.module)
-              ? "The official module paper has " + examCount(form.module) + " multiple-choice questions."
-              : "Confirm the official Module 17 format with your examining organisation."
-            : "Official basic exams assess individual modules.")
-      : "Check each answer to see the reasoning, then revisit missed questions after the session.") +
-    "</div>" +
-    '<div class="meta">' +
-    icon(isExam ? "timer" : "lightbulb") +
-    (isExam ? (count * 75) / 60 + " minutes · 75% practice target" : "Untimed · Immediate feedback") +
-    '</div><div class="actions"><button class="primary" data-act="start" data-mode="' +
-    (isExam ? (isFull ? "full" : "drill") : "practice") +
-    '">' +
-    (isExam ? "Start timed session" : "Start practice") +
-    icon("arrow-right") +
-    "</button></div></section>" +
-    '<div class="stack"><section class="panel"><div class="eyebrow">' +
-    (isExam ? "PART-66 EXAM STANDARD" : "STUDY METHOD") +
-    '</div><h2 style="margin:8px 0">' +
-    (isExam ? "How the exam works" : "Make recall part of revision") +
-    '</h2><p class="muted">' +
-    (isExam
-      ? "Each multiple-choice item has three options and one correct answer. The nominal allowance is 75 seconds per question. The pass mark is 75% with no penalty for incorrect answers."
-      : "Try answering from memory before checking the explanation. Review the relevant lesson after an error, then return to the topic on a later day.") +
-    '</p><div class="sources"><a href="' +
-    esc(references[isExam ? 1 : 5].url) +
-    '" target="_blank" rel="noopener">' +
-    (isExam ? "EASA · Appendix II" : "IES · Learning and memory practice guide") +
-    " " +
-    icon("external-link") +
-    "</a></div></section>" +
-    (isExam
-      ? '<section class="panel"><div class="eyebrow">MODULE 07</div><h2 style="margin:8px 0">Essay practice</h2><p class="muted">Practice two written responses with a 20-minute allowance per essay and a key-point self-review.</p><div class="section-gap">' +
-        link("essay", "Open essay practice", "text-link") +
-        "</div></section>"
-      : "") +
-    "</div></div>"
-  );
-}
+const freshForm = () => ({ module: 0, kind: "full", rating: 0, count: 10, topics: [], filter: "" });
+let form = freshForm();
 function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -467,13 +374,14 @@ function createSession(mode, module, keys) {
     flags: [],
     index: 0,
     start: Date.now(),
-    deadline: mode === "practice" ? null : Date.now() + items.length * 75000,
+    deadline: ["practice", "diagnostic"].includes(mode) ? null : Date.now() + items.length * 75000,
   };
   persist();
   go("session");
 }
 let pendingSession = null;
 function startRequest(mode, module, keys) {
+  if (!keys.length) return toast("Choose a different question set.");
   if (state.session) {
     pendingSession = { mode, module, keys };
     modal(
@@ -514,8 +422,9 @@ function sessionPage() {
     );
   const i = s.index,
     n = s.items.length,
-    q = allItems.get(s.items[i]),
-    practice = s.mode === "practice",
+    original = allItems.get(s.items[i]),
+    q = displayed(original),
+    practice = ["practice", "diagnostic"].includes(s.mode),
     locked = practice && s.checked[i];
   const navDots = s.items
     .map(
@@ -534,7 +443,14 @@ function sessionPage() {
     )
     .join("");
   return (
-    header(quizLabel(s), s.track + " · " + sessName(s)) +
+    header(quizLabel(s), s.track + " · " + sessName(s), languageSelect()) +
+    (translation
+      ? '<p class="muted space">' +
+        (q === original
+          ? "Translating…"
+          : "Machine translation · Switch to English to check technical wording.") +
+        "</p>"
+      : "") +
     '<section class="panel session"><div class="session-top"><span class="eyebrow">QUESTION ' +
     (i + 1) +
     " OF " +
@@ -548,10 +464,12 @@ function sessionPage() {
     modCode(q.module) +
     " · " +
     esc(moduleBy(q.module).title) +
-    '</span><button class="text-link" data-act="flag">' +
+    '</span><div class="row-links">' +
+    saveQuestionButton(s.items[i]) +
+    '<button class="text-link" data-act="flag">' +
     icon("flag") +
     (s.flags.includes(i) ? "Flagged" : "Flag for review") +
-    "</button></div><h2>" +
+    "</button></div></div><h2>" +
     esc(q.prompt) +
     "</h2>" +
     q.options
@@ -578,7 +496,8 @@ function sessionPage() {
         (q.answer === s.answers[i] ? "Correct." : "Review the reasoning.") +
         "</b> " +
         esc(q.explanation) +
-        answerSources(q) +
+        answerSources(original) +
+        (window.discussQuestion?.(original) || "") +
         "</div>"
       : "") +
     '<div class="actions between"><button class="secondary" data-act="prev" ' +
@@ -627,8 +546,8 @@ function resultPage(id) {
         ? "Practice target reached"
         : "Keep working toward 75%") +
     '</h2><p class="muted" style="margin:8px 0 15px">' +
-    (s.mode === "full"
-      ? "This score is for the original mock paper."
+    (s.deadline && s.score / s.items.length < 0.75
+      ? Math.ceil(s.items.length * 0.75) - s.score + " more correct answers needed for 75%."
       : "Use this session to choose topics for further review.") +
     '</p><div class="actions">' +
     (missed.length
@@ -637,7 +556,9 @@ function resultPage(id) {
         '">Practice missed questions</button>'
       : "") +
     link("results", "Session history") +
-    '</div></div><div class="panel"><h2>Answer review</h2>' +
+    "</div></div>" +
+    missedTopics(assessment([s])) +
+    '<div class="panel"><h2>Answer review</h2>' +
     s.items
       .map((key, i) => {
         const q = allItems.get(key),
@@ -660,7 +581,9 @@ function resultPage(id) {
           esc(q.explanation) +
           "</p>" +
           answerSources(q) +
-          link("module/" + q.module, "Review module", "text-link") +
+          (window.discussQuestion?.(q) || "") +
+          saveQuestionButton(key) +
+          link("study/" + q.module + (q.note ? "/" + q.note : ""), "Review topic", "text-link") +
           "</div>"
         );
       })
@@ -674,12 +597,13 @@ function remaining(deadline) {
 }
 function tick() {
   const s = state.session;
-  if (!s?.deadline || !["exam", "practice", "session", "result"].includes(route()[0])) return;
+  if (!s?.deadline) return;
   if (Date.now() >= s.deadline) {
     const onSession = route()[0] === "session";
     if (onSession && dialog.open) dialog.close();
     finishSession(onSession);
-    if (!onSession) renderPage();
+    if (!onSession && ["dashboard", "exam", "practice", "progress", "results"].includes(route()[0]))
+      renderPage(false);
     toast("Time is up. Your answers have been scored.");
     return;
   }
@@ -710,13 +634,69 @@ function renderPage(remember = true) {
             : p === "session"
               ? "exam"
               : "overview";
-  nav(active);
+  nav(
+    active === "learn"
+      ? "modules"
+      : [
+            "uk",
+            "refreshers",
+            "handbook",
+            "glossary",
+            "notes",
+            "workshop",
+            "references",
+            "plan",
+            "overview",
+          ].includes(active)
+        ? "resources"
+        : active,
+  );
   document.body.classList.remove("nav-open");
   syncDrawer();
   $("#crumb").textContent = pages[active][0];
   document.title = pages[active][0] + " · AeroPrep";
   let html;
   switch (p) {
+    case "dashboard":
+      html = dashboardPage();
+      break;
+    case "study":
+      html = studyPage(Number(a), b);
+      break;
+    case "videos":
+      html = videosPage(Number(a || 0), b);
+      break;
+    case "cards":
+      html = deckPage(Number(a));
+      break;
+    case "weak":
+      html = weakPage();
+      break;
+    case "uk":
+      html = ukPage();
+      break;
+    case "refreshers":
+      html = refresherPage();
+      break;
+    case "resources":
+      html = resourcesPage();
+      break;
+    case "handbook":
+      html = handbookPage();
+      break;
+    case "log":
+      html = logPage();
+      break;
+    case "fleet":
+      html = fleetPage(a);
+      break;
+    case "forum":
+    case "rankings":
+      html = window.communityPage?.(p) || header("Community", "Connecting to AeroPrep…");
+      break;
+    case "reading":
+      html = progressPage();
+      break;
     case "learn": {
       const { id, index } = resumeLesson();
       history.replaceState(null, "", "#" + lessonHref({ id, index }));
@@ -749,11 +729,7 @@ function renderPage(remember = true) {
       break;
     case "practice":
     case "exam":
-      html =
-        studySetup(p, Number(a)) +
-        '<div class="section-gap">' +
-        link("results", "Session history", "text-link") +
-        "</div>";
+      html = studySetup(p, Number(a));
       break;
     case "results":
       html =
@@ -782,7 +758,7 @@ function renderPage(remember = true) {
           "</section>");
       break;
     case "progress":
-      html = progressPage();
+      html = insightsPage();
       break;
     case "session":
       html = sessionPage();
@@ -800,7 +776,7 @@ function renderPage(remember = true) {
     case "examdrill": {
       form.kind = p === "examfull" ? "full" : "drill";
       form.module = Number(a);
-      history.replaceState(null, "", "#exam");
+      history.replaceState(null, "", "#exam/" + (form.module || 0));
       html = studySetup("exam", Number(a));
       break;
     }
@@ -824,7 +800,7 @@ function modal(title, body) {
 }
 function searchResults(query) {
   const entries = [
-    ...navGroups
+    ...groups()
       .flatMap(([, items]) => items)
       .map((href) => ({
         href,
@@ -832,6 +808,19 @@ function searchResults(query) {
         symbol: pages[href][1],
         sub: "Workspace",
       })),
+    ...[
+      "uk",
+      "refreshers",
+      "plan",
+      "handbook",
+      "glossary",
+      "overview",
+      "notes",
+      "results",
+      "workshop",
+      "references",
+      "learn",
+    ].map((href) => ({ href, title: pages[href][0], symbol: pages[href][1], sub: "Resources" })),
     ...trackModules().flatMap((m) => [
       { href: "module/" + m.id, title: m.title, symbol: m.icon, sub: modCode(m.id) + " · Module" },
       ...lessons[m.id].map((l, i) => ({
@@ -842,6 +831,30 @@ function searchResults(query) {
       })),
     ]),
   ];
+  if (query.trim()) {
+    for (const video of videosFor(0))
+      entries.push({
+        href: videoRoute(video),
+        title: video.title,
+        symbol: "video",
+        sub: "Video · " + video.topic + " · " + video.channel,
+      });
+    for (const n of focusNotes.filter((n) => inTrack(n.module, state.track)))
+      entries.push({
+        href: "study/" + n.module + "/" + n.key,
+        title: n.title,
+        symbol: "book-open",
+        sub: n.topic + " · " + n.clue,
+      });
+    for (const q of poolFor(0))
+      if (!q.kind || q.kind === "authored")
+        entries.push({
+          href: "study/" + q.module + "/q-" + itemKeys.get(q),
+          title: q.prompt,
+          symbol: "circle-help",
+          sub: modCode(q.module) + " · Question",
+        });
+  }
   const terms = query.trim().toLowerCase().split(/\s+/);
   const matches = entries
     .filter((e) => terms.every((t) => (e.title + " " + e.sub).toLowerCase().includes(t)))
@@ -896,7 +909,7 @@ function viewTracks() {
       '<p style="font-size:12px">' +
       esc(
         window.TRACK_NOTES[state.track] ||
-          "B1.1 covers turbine aeroplanes, including aeroplane systems, gas turbine engines and propellers.",
+          "The module list and mock exam lengths follow the selected track. General review content can include material above your required level.",
       ) +
       "</p>",
   );
@@ -907,6 +920,8 @@ function confirmFinish() {
   modal(
     "Finish this session?",
     "<p>" +
+      s.flags.length +
+      " flagged · " +
       unanswered +
       " unanswered " +
       (unanswered === 1 ? "question will" : "questions will") +
@@ -948,9 +963,11 @@ document.addEventListener("click", (e) => {
     case "profile":
       modal(
         "Study profile",
-        '<form id="profile-form"><label class="form-label" for="profile-name">Display name</label><input class="field" id="profile-name" required maxlength="40" value="' +
-          esc(state.name) +
-          '"><p>Lessons, bookmarks and study history are saved in this browser.</p><button class="primary">Save profile</button></form>',
+        `<form id="profile-form"><label class="form-label" for="profile-name">Display name</label>
+        <input class="field" id="profile-name" required maxlength="40" value="${esc(state.name)}">
+        <label class="form-label" for="profile-goal">Daily question goal</label><input class="field" type="number" required min="1" max="500" id="profile-goal" value="${state.goal}">
+        <div class="actions"><button class="primary">Save profile</button></div></form>` +
+          (window.accountPanel?.() || "<p>Progress is saved in this browser.</p>"),
       );
       return;
     case "tracks":
@@ -958,12 +975,13 @@ document.addEventListener("click", (e) => {
       return;
     case "track":
       state.track = el.dataset.track;
-      form = { module: 0, count: 8, kind: "drill" };
+      form = freshForm();
+      deck = null;
       libraryQuery = "";
       libraryGroup = "All subjects";
       persist();
       dialog.close();
-      go("learn");
+      go("dashboard");
       return;
     case "bookmark": {
       const had = state.bookmarks.includes(id);
@@ -1000,9 +1018,9 @@ document.addEventListener("click", (e) => {
     case "start": {
       const mode = el.dataset.mode,
         mod = Number($("#setup-module").value),
-        pool = mode === "full" ? mocks[mod] : libraryFor(mod),
+        pool = mode === "full" ? mockPool(mod) : studyPool(),
         size = Number($("#setup-count").value);
-      startRequest(mode, mod, shuffle(pool.map((q) => itemKeys.get(q))).slice(0, size));
+      startRequest(mode, mod, drawQuestions(pool, size));
       return;
     }
     case "spaced": {
@@ -1047,7 +1065,7 @@ document.addEventListener("click", (e) => {
   if (!s || route()[0] !== "session") return;
   switch (act) {
     case "answer":
-      if ((s.mode !== "practice" || !s.checked[s.index]) && [0, 1, 2].includes(i))
+      if ((!["practice", "diagnostic"].includes(s.mode) || !s.checked[s.index]) && [0, 1, 2].includes(i))
         s.answers[s.index] = i;
       break;
     case "check":
@@ -1070,6 +1088,7 @@ document.addEventListener("click", (e) => {
   }
   persist();
   renderPage();
+  if (["next", "prev", "jump"].includes(act)) window.scrollTo(0, 0);
 });
 document.addEventListener("input", (e) => {
   if (e.target.id === "module-search") {
@@ -1095,12 +1114,23 @@ document.addEventListener("change", (e) => {
       libraryGroup = e.target.value;
       $("#module-cards").innerHTML = libraryCards();
       break;
+    case "setup-filter":
+      form.filter = e.target.value;
+      renderPage();
+      break;
+    case "setup-rating":
+      form.rating = Number(e.target.value);
+      renderPage();
+      break;
     case "setup-kind":
       form.kind = e.target.value;
       renderPage();
       break;
     case "setup-module":
       form.module = Number(e.target.value);
+      form.topics = [];
+      form.filter = "";
+      form.rating = 0;
       if (route()[1]) history.replaceState(null, "", "#" + route()[0]);
       renderPage();
       break;
@@ -1116,6 +1146,7 @@ document.addEventListener("submit", (e) => {
     const name = $("#profile-name").value.trim();
     if (!name) return;
     state.name = name;
+    state.goal = Number($("#profile-goal").value);
     persist();
     dialog.close();
     renderPage();
@@ -1149,6 +1180,9 @@ dialog.addEventListener("click", (e) => {
 });
 window.addEventListener("hashchange", () => {
   if (dialog.open) dialog.close();
+  cancelNarration();
+  deck = null;
+  form = freshForm();
   renderPage();
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });
@@ -1158,7 +1192,7 @@ window.addEventListener("storage", (e) => {
   if (e.key === "aeroprep.theme" && e.newValue) applyTheme(e.newValue);
   if (e.key === storageKey && e.newValue) {
     try {
-      state = { ...sharedKeys, ...JSON.parse(e.newValue) };
+      state = { ...structuredClone(sharedKeys), ...JSON.parse(e.newValue) };
       if (document.activeElement?.id !== "lesson-note") renderPage(false);
     } catch {}
   }
@@ -1172,6 +1206,10 @@ function syncDrawer() {
 mobile.addEventListener("change", () => {
   document.body.classList.remove("nav-open");
   syncDrawer();
+});
+window.addEventListener("accountchange", () => {
+  deck = null;
+  renderPage(false);
 });
 applyTheme(document.documentElement.dataset.theme);
 paintIcons();

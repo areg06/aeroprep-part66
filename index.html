@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <script>
       try {
-        if (localStorage.getItem("aeroprep.theme") === "light")
-          document.documentElement.dataset.theme = "light";
+        if (localStorage.getItem("aeroprep.theme") === "dark")
+          document.documentElement.dataset.theme = "dark";
       } catch {}
     </script>
     <meta charset="utf-8" />
@@ -12,21 +12,24 @@
     <meta name="theme-color" content="#10171f" />
     <meta
       name="description"
-      content="Learn EASA Part-66 B1 aircraft maintenance with guided lessons, worked examples and interactive diagrams."
+      content="Learn EASA Part-66 aircraft maintenance with guided lessons, question banks, flashcards and timed mock exams."
     />
-    <title>AeroPrep — Lesson reader</title>
+    <title>AeroPrep · Part-66 exam prep</title>
     <link rel="icon" href="assets/mark.svg" />
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="essay.css" />
     <link rel="stylesheet" href="course.css" />
     <link rel="stylesheet" href="concepts.css" />
     <link rel="stylesheet" href="weekly.css" />
+    <link rel="stylesheet" href="workspace.css" />
+    <link rel="stylesheet" href="videos.css" />
+    <link rel="stylesheet" href="community.css" />
   </head>
   <body>
     <a class="skip" href="#main" data-act="skip">Skip to content</a>
     <aside id="sidebar" aria-label="Learning workspace">
-      <a class="brand" href="#learn"><img src="assets/mark.svg" alt="" /><span>AeroPrep</span></a>
-      <div class="brand-tag">PART-66 LEARNING PLATFORM</div>
+      <a class="brand" href="#dashboard"><img src="assets/mark.svg" alt="" /><span>AeroPrep</span></a>
+
       <nav id="nav"></nav>
       <div class="side-bottom">
         <div class="track-label"><span class="live-dot"></span> ACTIVE LICENCE TRACK</div>
@@ -51,20 +54,24 @@
         >
           <i data-icon="menu"></i>
         </button>
-        <div class="crumb">
-          <i data-icon="panels-top-left"></i><span>Workspace</span><b>/</b
-          ><strong id="crumb">Lesson reader</strong>
-        </div>
+        <button class="search-trigger" data-act="search" aria-label="Search AeroPrep">
+          <i data-icon="search"></i><span>Search modules, lessons, questions…</span><kbd>⌘ K</kbd>
+        </button>
+        <strong id="crumb" hidden></strong>
         <div class="top-actions">
+          <a class="streak" href="#progress" title="Study streak"
+            ><i data-icon="flame"></i><span id="streak-text">0 day streak</span></a
+          >
           <button
             class="icon-button theme-button"
             id="theme-button"
             data-act="theme"
-            aria-label="Use light reading theme"
+            aria-label="Switch theme"
           ></button>
-          <button class="search-trigger" data-act="search">
-            <i data-icon="search"></i><span>Search workspace...</span><kbd>⌘ K</kbd></button
-          ><button id="avatar" class="avatar" data-act="profile" aria-label="Study profile">S</button>
+          <button class="account-trigger" data-act="profile" aria-label="Study profile">
+            <span id="avatar" class="avatar">S</span><span id="profile-label">Student</span
+            ><i data-icon="chevron-down"></i>
+          </button>
         </div>
       </header>
       <main id="main" tabindex="-1"></main>
@@ -88,7 +95,20 @@
     <script src="concepts.js"></script>
     <script src="weekly.js"></script>
     <script src="course.js"></script>
+    <script src="data/avionics.js"></script>
+    <script src="data/core-notes.js"></script>
+    <script src="data/aircraft-notes.js"></script>
+    <script src="data/ratings.js"></script>
+    <script src="data/calculations.js"></script>
+    <script src="data/fleet.js"></script>
+    <script src="data/videos.js"></script>
+    <script src="study.js"></script>
+    <script src="resources.js"></script>
+    <script src="media.js"></script>
+    <script src="workspace.js"></script>
+    <script src="videos.js"></script>
     <script src="app.js"></script>
+    <script src="community.js"></script>
     <script>
       if (window.isSecureContext && "serviceWorker" in navigator) {
         window.addEventListener("load", () => {

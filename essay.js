@@ -1,11 +1,19 @@
 (() => {
   const duration = 20 * 60 * 1000;
-  const storagePrefix = "aeroprep.essay.v1.";
+  let storagePrefix = "aeroprep.essay.v1.";
   const source =
     "https://www.easa.europa.eu/en/document-library/easy-access-rules/online-publications/easy-access-rules-continuing-airworthiness?erules-id=ERULES-1963177438-608";
   const memory = new Map();
   let selected = null;
   let persistent = true;
+  window.setEssayScope = (id) => {
+    storagePrefix = "aeroprep.essay.v1." + (id ? "user." + id + "." : "");
+    memory.clear();
+    selected = null;
+    try {
+      selected = JSON.parse(sessionStorage.getItem(storagePrefix + "view"));
+    } catch {}
+  };
   try {
     selected = JSON.parse(sessionStorage.getItem(storagePrefix + "view"));
   } catch {
@@ -114,7 +122,7 @@
       .join("");
     return (
       '<div class="essay-intro"><p class="essay-kicker">Module 07 · Maintenance practices</p><h1>Essay practice</h1>' +
-      '<p class="muted">Practise the two written responses for Module 7. Each exercise has its own 20-minute timer, followed by a key-point review.</p></div>' +
+      '<p class="muted">Choose two exercises to practise a Module 7 essay paper. Each exercise has its own 20-minute timer, followed by a key-point review.</p></div>' +
       '<div class="essay-grid">' +
       cards +
       '</div><p class="essay-note">The timer continues when you leave an exercise. You can return to your saved response on this device. <a target="_blank" rel="noopener noreferrer" href="' +
@@ -122,6 +130,11 @@
       '">EASA examination standard ' +
       icon("arrow-up-right") +
       "</a></p>"
+    );
+  }
+  function selfScore(checked, total) {
+    return (
+      checked + " of " + total + " points self-identified · " + Math.round((100 * checked) / total) + "%"
     );
   }
   function exerciseView(exercise, item) {
@@ -166,10 +179,8 @@
       '<div class="essay-checks">' +
       keys +
       '</div><strong class="essay-count" id="essay-key-count" aria-live="polite">' +
-      item.checked.length +
-      " of " +
-      exercise.keys.length +
-      ' points self-identified</strong><p class="essay-subtle">This checklist records your own assessment. A qualified examiner evaluates the official essay.</p></section></div>';
+      selfScore(item.checked.length, exercise.keys.length) +
+      '</strong><p class="essay-subtle">This checklist records your own assessment. A qualified examiner evaluates the official essay.</p></section></div>';
     return (
       '<button class="essay-back" data-essay="hub">' +
       icon("chevron-left") +
@@ -264,11 +275,10 @@
       else checked.delete(index);
       item.checked = [...checked];
       save(selected.exercise, items);
-      document.getElementById("essay-key-count").textContent =
-        checked.size +
-        " of " +
-        window.essaySets[selected.exercise].keys.length +
-        " points self-identified";
+      document.getElementById("essay-key-count").textContent = selfScore(
+        checked.size,
+        window.essaySets[selected.exercise].keys.length,
+      );
     }
   });
   function tick() {

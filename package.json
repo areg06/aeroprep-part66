@@ -1,0 +1,17 @@
+{
+  "name": "aeroprep-part66",
+  "private": true,
+  "version": "2.0.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node scripts/check-course.mjs && node scripts/test-server.mjs && node scripts/build-offline.mjs --check",
+    "build": "node scripts/build-offline.mjs",
+    "videos:refresh": "node scripts/video-research/refresh.mjs"
+  },
+  "devDependencies": {
+    "@future-agi/omega-core": "1.5.0"
+  }
+}

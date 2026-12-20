@@ -1,0 +1,374 @@
+[
+  {
+    "module": 11,
+    "topic": "11.1",
+    "id": "G3Mf1XsQZvs",
+    "title": "Understanding Secondary Control Surfaces: Flaps, Slats - Slots, Spoilers, Balance Tabs & Trim Tabs!",
+    "channel": "JxJ AVIATION",
+    "focus": "How do a leading-edge slat and a trailing-edge flap each change the airflow over a wing?",
+    "chapters": [],
+    "takeaway": "A slat helps airflow stay attached at high angles of attack. A lowered trailing-edge flap increases wing camber and turns the airflow farther down."
+  },
+  {
+    "module": 11,
+    "topic": "11.4",
+    "id": "ZdY4WV8w5JY",
+    "title": "How airplane pressurization systems work (and how to control them)",
+    "channel": "Sporty's Pilot Shop",
+    "focus": "How can changing the amount of air leaving the cabin control its pressure?",
+    "chapters": [],
+    "takeaway": "With a steady air supply, closing the outflow valve slightly retains more air and raises cabin pressure. Opening it farther has the opposite effect."
+  },
+  {
+    "module": 11,
+    "topic": "11.11",
+    "id": "M1UddxRAjbc",
+    "title": "Aircraft Systems - 07 - Hydraulic System",
+    "channel": "ERAU SpecialVFR",
+    "focus": "Why does the same hydraulic pressure produce more force on a larger piston?",
+    "chapters": [],
+    "takeaway": "Force equals pressure difference times effective piston area. At the same pressure difference, doubling the area doubles the force."
+  },
+  {
+    "module": 12,
+    "topic": "12.1",
+    "id": "N_Fg7JhU0eE",
+    "title": "Autorotation Aerodynamics: Driven, Driving, and Stall Regions of the Rotor",
+    "channel": "Ryan Dale",
+    "focus": "Which part of an autorotating blade supplies the torque that keeps the rotor turning?",
+    "chapters": [],
+    "takeaway": "The driving region, typically near mid-span, produces forward torque that offsets drag elsewhere on the rotor."
+  },
+  {
+    "module": 12,
+    "topic": "12.2",
+    "id": "MaB4k1SgfUg",
+    "title": "Helicopter Physics Series - #2 Chopper Control - Smarter Every Day 46",
+    "channel": "SmarterEveryDay",
+    "focus": "How does the swashplate change blade pitch at different points in a revolution?",
+    "chapters": [],
+    "takeaway": "As the rotating ring follows the tilted swashplate, each pitch link moves up and down once per turn, changing blade pitch with position."
+  },
+  {
+    "module": 12,
+    "topic": "12.4",
+    "id": "u1lU64CG8p8",
+    "title": "How a Helicopter Works (Bell 407)",
+    "channel": "Animagraffs",
+    "focus": "How does the freewheeling unit let the main rotor keep turning when engine speed falls?",
+    "chapters": [
+      [
+        0,
+        "The Bell 407"
+      ],
+      [
+        198,
+        "Airframe layout"
+      ],
+      [
+        278,
+        "Engine and gas path"
+      ],
+      [
+        581,
+        "How power reaches the rotors"
+      ],
+      [
+        636,
+        "Airflow in autorotation"
+      ],
+      [
+        704,
+        "Clutch disengagement"
+      ],
+      [
+        878,
+        "Reduction gearing"
+      ],
+      [
+        1023,
+        "Drive to the tail"
+      ],
+      [
+        1228,
+        "Main rotor mechanics"
+      ],
+      [
+        1554,
+        "Unequal lift across the disc"
+      ],
+      [
+        1978,
+        "Pitch control linkage"
+      ],
+      [
+        2009,
+        "Moving the swashplate"
+      ],
+      [
+        2556,
+        "Yaw control"
+      ],
+      [
+        2913,
+        "View from the flight deck"
+      ]
+    ],
+    "takeaway": "A one-way clutch disengages when the rotor drive overtakes the engine side, freeing the rotor from the drag of turning the slowing engine."
+  },
+  {
+    "module": 13,
+    "topic": "13.3",
+    "id": "moUrQM9RyVk",
+    "title": "How Does Autopilot Work? A Pilot Explains What It Can and Can’t Do | WSJ Booked",
+    "channel": "The Wall Street Journal",
+    "focus": "Which decisions still belong to the pilot when the autopilot is engaged?",
+    "chapters": [],
+    "takeaway": "The pilot decides which path and modes to use, monitors the aircraft’s response and judges when to intervene."
+  },
+  {
+    "module": 13,
+    "topic": "13.4",
+    "id": "76mC4D-fduk",
+    "title": "ADS-B - how it works",
+    "channel": "Airservices Australia",
+    "focus": "Where does an aircraft obtain the position it broadcasts through ADS-B?",
+    "chapters": [],
+    "takeaway": "An onboard navigation source, usually a satellite receiver such as GPS, supplies the position that ADS-B Out broadcasts."
+  },
+  {
+    "module": 13,
+    "topic": "13.8",
+    "id": "kdFGbUouE_4",
+    "title": "Pitot-Static Instruments",
+    "channel": "ERAU SpecialVFR",
+    "focus": "Which instrument needs both total pressure and static pressure to operate?",
+    "chapters": [],
+    "takeaway": "The airspeed indicator measures the difference between pitot total pressure and static pressure."
+  },
+  {
+    "module": 14,
+    "topic": "14.1",
+    "id": "oz3tzG9RxKI",
+    "title": "SUGAR Volt: Boeing's Hybrid Electric Aircraft",
+    "channel": "Boeing",
+    "focus": "Which two sources of energy does the SUGAR Volt concept combine for propulsion?",
+    "chapters": [],
+    "takeaway": "SUGAR Volt combines jet fuel for the gas turbines with stored battery energy for electric motors that assist propulsion."
+  },
+  {
+    "module": 14,
+    "topic": "14.1",
+    "id": "xTElMvNvDYk",
+    "title": "How The APU Works - Explained! Embraer 190 Auxiliary Power Unit ATA 49",
+    "channel": "Commercial Aviation Training",
+    "focus": "Which services can the auxiliary power unit supply when the main engines are stopped?",
+    "chapters": [],
+    "takeaway": "The E190’s auxiliary power unit can supply electricity and compressed air for air conditioning and main engine starting."
+  },
+  {
+    "module": 14,
+    "topic": "14.4",
+    "id": "7JVRj-sWJOQ",
+    "title": "Understanding How an Aircraft's Jet Engine Starts! A look at the Start Sequence of a Turbofan Engine",
+    "channel": "JxJ AVIATION",
+    "focus": "What supplies the first turning force before combustion can sustain engine rotation?",
+    "chapters": [],
+    "takeaway": "In this pneumatic system, compressed air spins a starter turbine. Gearing transfers its torque to the engine compressor."
+  },
+  {
+    "module": 15,
+    "topic": "15.1",
+    "id": "7v-lyKce7U8",
+    "title": "How Does a Turbofan Engine Work?",
+    "channel": "MTU Aero Engines",
+    "focus": "Where does the incoming airflow split between the bypass duct and the engine core?",
+    "chapters": [],
+    "takeaway": "Just behind the fan, a splitter directs the inner stream into the core compressor and the outer stream around the core."
+  },
+  {
+    "module": 15,
+    "topic": "15.4",
+    "id": "NfrcJRHs4Fc",
+    "title": "Compressors Part 1 - Aircraft Gas Turbine Engines #05",
+    "channel": "Aero & Air",
+    "focus": "How does the flow direction through a centrifugal compressor differ from that in an axial stage?",
+    "chapters": [
+      [
+        0,
+        "Role of the compressor"
+      ],
+      [
+        123,
+        "Radial flow through the impeller"
+      ],
+      [
+        266,
+        "Flow along the shaft"
+      ],
+      [
+        459,
+        "Mixing compressor designs"
+      ],
+      [
+        475,
+        "The annular flow path"
+      ],
+      [
+        517,
+        "Choosing a design point"
+      ]
+    ],
+    "takeaway": "A centrifugal impeller turns the flow outward from the shaft. Air in an axial compressor travels mainly along the shaft."
+  },
+  {
+    "module": 15,
+    "topic": "15.17",
+    "id": "uVjStAxMFEY",
+    "title": "Understanding Helicopter's Engine | Turboshaft",
+    "channel": "Sabin Civil Engineering",
+    "focus": "How does hot gas transfer power from the gas generator to the output shaft?",
+    "chapters": [],
+    "takeaway": "Hot gas leaving the gas generator expands through a separate power turbine, turning its blades and the attached output shaft."
+  },
+  {
+    "module": 16,
+    "topic": "16.1",
+    "id": "fWxsDw2yr0Y",
+    "title": "PPGS Lesson 6.2 | Aircraft Systems: 4 Stroke Compression System",
+    "channel": "Epic Flight Academy",
+    "focus": "How many crankshaft revolutions separate two power strokes in one cylinder?",
+    "chapters": [
+      [
+        0,
+        "The aircraft engine"
+      ],
+      [
+        28,
+        "Powerplant enclosure"
+      ],
+      [
+        44,
+        "Cowling and airflow"
+      ],
+      [
+        85,
+        "One complete cycle"
+      ],
+      [
+        103,
+        "Inducting the charge"
+      ],
+      [
+        123,
+        "Compressing the mixture"
+      ],
+      [
+        136,
+        "Power from combustion"
+      ],
+      [
+        158,
+        "Expelling the gases"
+      ]
+    ],
+    "takeaway": "Two crankshaft revolutions complete the intake, compression, power and exhaust strokes, giving one power stroke per cylinder every two turns."
+  },
+  {
+    "module": 16,
+    "topic": "16.5",
+    "id": "vSAvx4aquHM",
+    "title": "How an Aircraft Magneto Works - Basics Explained",
+    "channel": "bristolgroundschool",
+    "focus": "What allows a conventional magneto to generate a spark independently of the aircraft battery?",
+    "chapters": [],
+    "takeaway": "Engine rotation changes the magnetic flux in the magneto. Its coils use this changing field to produce the high voltage for a spark."
+  },
+  {
+    "module": 16,
+    "topic": "16.7",
+    "id": "Xp0Vx8rVISc",
+    "title": "How airplane engine turbocharging systems work",
+    "channel": "Sporty's Pilot Shop",
+    "focus": "How does the wastegate change the amount of exhaust energy reaching the turbine?",
+    "chapters": [],
+    "takeaway": "Opening the wastegate diverts more exhaust around the turbine, reducing the energy available to drive the compressor."
+  },
+  {
+    "module": 17,
+    "topic": "17.1",
+    "id": "9nvMzdYVWwQ",
+    "title": "Understand Airplane Propellers | Theory | Aerodynamics",
+    "channel": "Aero Guide",
+    "focus": "How does a blade’s angle of attack depend on both its pitch and the direction of the airflow?",
+    "chapters": [
+      [
+        0,
+        "Propeller overview"
+      ],
+      [
+        8,
+        "Generating thrust"
+      ],
+      [
+        233,
+        "Loads on a rotating blade"
+      ],
+      [
+        301,
+        "Understanding pitch"
+      ]
+    ],
+    "takeaway": "At a given blade section, angle of attack equals the blade angle minus the local inflow angle, both measured from the rotation plane."
+  },
+  {
+    "module": 17,
+    "topic": "17.3",
+    "id": "QcxLottMghg",
+    "title": "How a Constant Speed Propeller Works | Commercial Pilot Training",
+    "channel": "FlightInsight",
+    "focus": "How can the governor correct a rise in propeller speed by changing blade angle?",
+    "chapters": [],
+    "takeaway": "In normal positive-thrust operation, the governor increases blade angle. The propeller absorbs more torque and slows towards the selected speed."
+  },
+  {
+    "module": 17,
+    "topic": "17.3",
+    "id": "EAzYAwh34o0",
+    "title": "Propeller System",
+    "channel": "ERAU SpecialVFR",
+    "focus": "Which components control blade pitch on the Diamond DA42-VI?",
+    "chapters": [],
+    "takeaway": "The engine control unit commands the propeller governor, which regulates oil pressure at the hub to adjust blade angle."
+  },
+  {
+    "module": 18,
+    "topic": "18.2",
+    "id": "_RbepOFRvx0",
+    "title": "SABERS — Reimagining the use of Batteries for Next Generation Aircraft",
+    "channel": "NASA Video",
+    "focus": "Why is the energy stored per kilogram so important for an aircraft battery?",
+    "chapters": [],
+    "takeaway": "Higher specific energy lets an aircraft carry the same stored energy in a lighter battery, leaving more mass available for payload."
+  },
+  {
+    "module": 18,
+    "topic": "18.4.2",
+    "id": "aFCaST8hkIs",
+    "title": "Countdown to #ZEROe: Episode 2 - Fuel Cell Systems",
+    "channel": "Airbus",
+    "focus": "How does a hydrogen fuel cell supply electricity to a propulsion motor?",
+    "chapters": [],
+    "takeaway": "Hydrogen reacts with oxygen in the fuel cell to generate DC electricity. An inverter converts it into controlled AC for the motor."
+  },
+  {
+    "module": 18,
+    "topic": "18.6",
+    "id": "ieB541felas",
+    "title": "Electric Aviation - NASA interview on Maxwell X57 - Part 3: Battery and Component Cooling Design",
+    "channel": "AirShaper",
+    "focus": "Which parts of the X-57 electric drive need a path for waste heat to escape?",
+    "chapters": [],
+    "takeaway": "The batteries, motor controllers and motors all release some energy as heat. Each needs a path to carry that heat away."
+  }
+]

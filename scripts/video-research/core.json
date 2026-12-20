@@ -1,0 +1,765 @@
+[
+  {
+    "module": 1,
+    "topic": "1.1",
+    "id": "kSx873lOgIc",
+    "title": "Scientific notation 1",
+    "channel": "Khan Academy",
+    "focus": "When a decimal moves to the right, what happens to the exponent needed to keep the value unchanged?",
+    "chapters": [
+      [
+        0,
+        "Place value"
+      ],
+      [
+        122,
+        "Writing a number in powers of ten"
+      ]
+    ],
+    "takeaway": "Each place the decimal point moves right multiplies the coefficient by ten. The exponent decreases by one to keep the overall value unchanged."
+  },
+  {
+    "module": 1,
+    "topic": "1.2",
+    "id": "NPXTkj75-AM",
+    "title": "Solving system with elimination | Algebra | Khan Academy",
+    "channel": "Khan Academy",
+    "focus": "Which coefficients must match or cancel before you can remove one unknown?",
+    "chapters": [],
+    "takeaway": "The coefficients of the same unknown must be equal for subtraction or equal and opposite for addition. That leaves one equation in the other unknown."
+  },
+  {
+    "module": 1,
+    "topic": "1.3",
+    "id": "l5VbdqRjTXc",
+    "title": "Example: Trig to solve the sides and angles of a right triangle | Trigonometry | Khan Academy",
+    "channel": "Khan Academy",
+    "focus": "Which triangle sides do you know, and which trigonometric ratio connects them to the missing length?",
+    "chapters": [
+      [
+        0,
+        "Find the unknown sides"
+      ],
+      [
+        371,
+        "Check the angle sum"
+      ]
+    ],
+    "takeaway": "Relative to the given angle, sine links the opposite side to the hypotenuse, cosine links the adjacent side to the hypotenuse, and tangent links opposite to adjacent."
+  },
+  {
+    "module": 2,
+    "topic": "2.2.4",
+    "id": "VvDJyhYSJv8",
+    "title": "Understanding Viscosity",
+    "channel": "The Efficient Engineer",
+    "focus": "How does a change in shear rate affect shear stress in a Newtonian liquid?",
+    "chapters": [
+      [
+        0,
+        "Resistance to flow"
+      ],
+      [
+        28,
+        "Moving layers of fluid"
+      ],
+      [
+        174,
+        "Relating stress to shear rate"
+      ],
+      [
+        409,
+        "Temperature effects"
+      ],
+      [
+        570,
+        "Beyond Newtonian behaviour"
+      ]
+    ],
+    "takeaway": "At constant viscosity, shear stress is proportional to shear rate. Doubling the rate doubles the stress."
+  },
+  {
+    "module": 2,
+    "topic": "2.2.3",
+    "id": "u1SOrLcHtVA",
+    "title": "Linear momentum and impulse | AP Physics | Khan Academy",
+    "channel": "Khan Academy",
+    "focus": "If an object stops over a longer interval, how do the impulse and average stopping force compare?",
+    "chapters": [
+      [
+        0,
+        "Motion and net force"
+      ],
+      [
+        143,
+        "How impulse changes momentum"
+      ],
+      [
+        272,
+        "A catch in slow motion"
+      ],
+      [
+        497,
+        "Read the force graph"
+      ],
+      [
+        834,
+        "Read the momentum graph"
+      ]
+    ],
+    "takeaway": "For the same change in momentum, the impulse stays the same. Spreading it over twice the time halves the average net stopping force."
+  },
+  {
+    "module": 2,
+    "topic": "2.3",
+    "id": "6jQsLAqrZGQ",
+    "title": "Understanding Conduction and the Heat Equation",
+    "channel": "The Efficient Engineer",
+    "focus": "How would doubling a panel’s thickness affect steady heat flow at the same face temperatures?",
+    "chapters": [
+      [
+        0,
+        "Heat through a solid"
+      ],
+      [
+        34,
+        "Energy on an atomic scale"
+      ],
+      [
+        125,
+        "Thickness and temperature gradient"
+      ],
+      [
+        264,
+        "Comparing materials"
+      ],
+      [
+        476,
+        "Changing temperature over time"
+      ]
+    ],
+    "takeaway": "Doubling the thickness of a uniform panel doubles its thermal resistance and halves steady heat flow when area, conductivity and face temperatures stay fixed."
+  },
+  {
+    "module": 3,
+    "topic": "3.6",
+    "id": "HsLLq6Rm5tU",
+    "title": "Ohms Law Explained - The basics circuit theory",
+    "channel": "The Engineering Mindset",
+    "focus": "How can you work out the missing circuit quantity from the other two?",
+    "chapters": [
+      [
+        0,
+        "The circuit relationship"
+      ],
+      [
+        97,
+        "Voltage, current and resistance"
+      ],
+      [
+        169,
+        "Finding the voltage drop"
+      ],
+      [
+        263,
+        "Finding the current"
+      ],
+      [
+        474,
+        "Finding resistance"
+      ]
+    ],
+    "takeaway": "For an ohmic resistor, voltage equals current times resistance. Rearranging V = IR gives I = V/R or R = V/I."
+  },
+  {
+    "module": 3,
+    "topic": "3.9",
+    "id": "X4EUwTwZ110",
+    "title": "Capacitors Explained - The basics how capacitors work working principle",
+    "channel": "The Engineering Mindset",
+    "focus": "What separates the capacitor plates, and how does their construction affect charge storage?",
+    "chapters": [
+      [
+        0,
+        "Stored electrical energy"
+      ],
+      [
+        25,
+        "Charging and discharging"
+      ],
+      [
+        114,
+        "Inside the component"
+      ],
+      [
+        305,
+        "Interpreting component ratings"
+      ],
+      [
+        374,
+        "Circuit uses"
+      ]
+    ],
+    "takeaway": "An insulating dielectric separates the plates. At a fixed voltage, larger plates, closer spacing or higher permittivity increase capacitance and stored charge."
+  },
+  {
+    "module": 3,
+    "topic": "3.15",
+    "id": "UchitHGF4n8",
+    "title": "How does a Transformer work  - Working Principle electrical engineering",
+    "channel": "The Engineering Mindset",
+    "focus": "What determines whether the secondary voltage is higher or lower than the primary voltage?",
+    "chapters": [
+      [
+        0,
+        "Transformer layout"
+      ],
+      [
+        33,
+        "A changing magnetic field"
+      ],
+      [
+        178,
+        "The role of the core"
+      ],
+      [
+        226,
+        "Winding ratio and voltage"
+      ],
+      [
+        294,
+        "Three-phase arrangements"
+      ]
+    ],
+    "takeaway": "In an ideal transformer, the voltage ratio equals the turns ratio. More turns on the secondary raise its voltage, while fewer turns lower it."
+  },
+  {
+    "module": 4,
+    "topic": "4.1.1",
+    "id": "Fwj_d3uO5g8",
+    "title": "Diodes Explained - The basics how diodes work working principle pn junction",
+    "channel": "The Engineering Mindset",
+    "focus": "Which half of the AC waveform can reach a load through a single series diode?",
+    "chapters": [
+      [
+        0,
+        "A one-way current path"
+      ],
+      [
+        40,
+        "Direction of conduction"
+      ],
+      [
+        128,
+        "Inside a semiconductor"
+      ],
+      [
+        346,
+        "The junction under bias"
+      ],
+      [
+        512,
+        "Practical circuits"
+      ]
+    ],
+    "takeaway": "The half-cycle that forward-biases the diode drives current through a resistive load. Reversing the diode selects the other half-cycle."
+  },
+  {
+    "module": 4,
+    "topic": "4.1.2",
+    "id": "J4oO7PT_nzQ",
+    "title": "Transistors Explained - How transistors work",
+    "channel": "The Engineering Mindset",
+    "focus": "How can a small change at the base control a larger current in a bipolar transistor?",
+    "chapters": [
+      [
+        0,
+        "Transistor families"
+      ],
+      [
+        108,
+        "Identifying terminals"
+      ],
+      [
+        204,
+        "Amplifying a signal"
+      ],
+      [
+        275,
+        "Comparing NPN and PNP"
+      ],
+      [
+        918,
+        "Following an NPN circuit"
+      ]
+    ],
+    "takeaway": "In the active region, a small change in base current produces a larger change in collector current. The circuit supply provides the extra power."
+  },
+  {
+    "module": 4,
+    "topic": "4.1.3",
+    "id": "kqCV-HGJc6A",
+    "title": "Electronic Basics #21: OpAmp (Operational Amplifier)",
+    "channel": "GreatScott!",
+    "focus": "How does negative feedback change the behaviour of an op-amp compared with a comparator?",
+    "chapters": [
+      [
+        0,
+        "Two input terminals"
+      ],
+      [
+        44,
+        "Non-inverting gain"
+      ],
+      [
+        160,
+        "Limits of the ideal model"
+      ],
+      [
+        235,
+        "Reversing the signal"
+      ],
+      [
+        285,
+        "Comparing voltage levels"
+      ]
+    ],
+    "takeaway": "With negative feedback and within its linear range, an op-amp adjusts its output to keep the input voltages nearly equal. A comparator switches between output states according to which input is higher."
+  },
+  {
+    "module": 5,
+    "topic": "5.2",
+    "id": "FFDMzbrEXaE",
+    "title": "Number Systems Introduction - Decimal, Binary, Octal & Hexadecimal",
+    "channel": "The Organic Chemistry Tutor",
+    "focus": "How can you check that a binary and a hexadecimal value represent the same number?",
+    "chapters": [
+      [
+        0,
+        "Place values in base ten"
+      ],
+      [
+        76,
+        "Powers of two"
+      ],
+      [
+        146,
+        "Digits in base sixteen"
+      ],
+      [
+        216,
+        "Writing a number in binary"
+      ],
+      [
+        522,
+        "Writing a number in hexadecimal"
+      ]
+    ],
+    "takeaway": "Each hexadecimal digit represents four bits. Grouping the binary digits in fours from the right makes each group directly comparable with one hexadecimal digit."
+  },
+  {
+    "module": 5,
+    "topic": "5.5",
+    "id": "sTu3LwpF6XI",
+    "title": "Making logic gates from transistors",
+    "channel": "Ben Eater",
+    "focus": "Which pair of inputs makes an OR gate and an XOR gate produce different outputs?",
+    "chapters": [
+      [
+        0,
+        "Transistors in a digital circuit"
+      ],
+      [
+        143,
+        "Reversing a logic level"
+      ],
+      [
+        253,
+        "Both inputs required"
+      ],
+      [
+        367,
+        "Either input accepted"
+      ],
+      [
+        506,
+        "Detecting unequal inputs"
+      ]
+    ],
+    "takeaway": "The inputs 1 and 1 give different outputs. OR gives 1 because at least one input is high. XOR gives 0 because the inputs match."
+  },
+  {
+    "module": 5,
+    "topic": "5.10",
+    "id": "0MwMkBET_5I",
+    "title": "Fiber optic cables: How they work",
+    "channel": "engineerguy",
+    "focus": "How can a light pulse stay inside a curved fibre and still lose power over distance?",
+    "chapters": [
+      [
+        0,
+        "Bending a light path"
+      ],
+      [
+        73,
+        "Why light reflects inside the fibre"
+      ],
+      [
+        126,
+        "Making the core and cladding"
+      ],
+      [
+        205,
+        "Sending bits as light"
+      ],
+      [
+        279,
+        "Where the signal weakens"
+      ]
+    ],
+    "takeaway": "Total internal reflection guides light around gentle bends. Absorption and scattering still remove some optical power along the fibre."
+  },
+  {
+    "module": 6,
+    "topic": "6.1",
+    "id": "VRBpqM6ESrg",
+    "title": "Understanding Steels and Heat Treatment",
+    "channel": "The Efficient Engineer",
+    "focus": "How does the cooling history of steel affect its hardness and toughness?",
+    "chapters": [
+      [
+        0,
+        "Why steel properties vary"
+      ],
+      [
+        163,
+        "Carbon content and phases"
+      ],
+      [
+        509,
+        "Rapid cooling"
+      ],
+      [
+        868,
+        "Comparing heat treatments"
+      ],
+      [
+        1234,
+        "A hard surface and tough core"
+      ]
+    ],
+    "takeaway": "Rapid cooling of suitable steel can produce hard, brittle martensite. Subsequent tempering can improve toughness at the cost of some hardness."
+  },
+  {
+    "module": 6,
+    "topic": "6.3.1",
+    "id": "04K0bLwCDdM",
+    "title": "The Incredible Properties of Composite Materials",
+    "channel": "The Efficient Engineer",
+    "focus": "Which loads do the fibres carry, and what does the surrounding matrix contribute?",
+    "chapters": [],
+    "takeaway": "Fibres carry much of the load along their length. The matrix holds them in place and transfers shear between them."
+  },
+  {
+    "module": 6,
+    "topic": "6.5.2",
+    "id": "XLzTB4KLCxU",
+    "title": "The Incredible Strength of Bolted Joints",
+    "channel": "The Efficient Engineer",
+    "focus": "How does bolt preload affect the way a joint responds to an external load?",
+    "chapters": [
+      [
+        0,
+        "Fastener loads"
+      ],
+      [
+        108,
+        "A joint in tension"
+      ],
+      [
+        294,
+        "A joint in shear"
+      ],
+      [
+        582,
+        "Estimating clamp load"
+      ],
+      [
+        827,
+        "Why clamp load can fall"
+      ]
+    ],
+    "takeaway": "Preload stretches the bolt and compresses the joined parts. While the joint stays closed, an external separating load partly relieves that compression and partly increases bolt tension."
+  },
+  {
+    "module": 7,
+    "topic": "7.3",
+    "id": "uvWXsFegiYc",
+    "title": "How to - Use a Vernier Micrometer - Mitutoyo America",
+    "channel": "Mitutoyo America Corporation",
+    "focus": "How do the sleeve, thimble and vernier readings combine into one measurement?",
+    "chapters": [
+      [
+        0,
+        "Micrometer parts"
+      ],
+      [
+        31,
+        "Checking zero"
+      ],
+      [
+        65,
+        "Interpreting the fine scale"
+      ],
+      [
+        128,
+        "Reading a measurement"
+      ]
+    ],
+    "takeaway": "The sleeve gives the coarse reading, the thimble adds a fraction of a division and the aligned vernier mark adds the finest increment. Their sum gives the indicated size."
+  },
+  {
+    "module": 7,
+    "topic": "7.5",
+    "id": "ht9GwXQMgpo",
+    "title": "Understanding Engineering Drawings",
+    "channel": "The Efficient Engineer",
+    "focus": "Which drawing view would make an internal bore clear, and where would you find its size limits?",
+    "chapters": [
+      [
+        0,
+        "Reading a drawing"
+      ],
+      [
+        156,
+        "Views from different directions"
+      ],
+      [
+        455,
+        "Seeing inside a part"
+      ],
+      [
+        690,
+        "Hole and thread callouts"
+      ],
+      [
+        826,
+        "Permitted size variation"
+      ]
+    ],
+    "takeaway": "A section through the bore reveals its internal profile. The diameter callout and its stated or applicable general tolerance establish the size limits."
+  },
+  {
+    "module": 7,
+    "topic": "7.5",
+    "id": "G7wnGeR_69k",
+    "title": "Understanding GD&T",
+    "channel": "The Efficient Engineer",
+    "focus": "How can a feature meet its size limits and still fail a geometric tolerance?",
+    "chapters": [
+      [
+        0,
+        "Controlling geometry"
+      ],
+      [
+        178,
+        "Checking shape"
+      ],
+      [
+        548,
+        "Establishing datums"
+      ],
+      [
+        745,
+        "Orientation limits"
+      ],
+      [
+        872,
+        "Locating a feature"
+      ],
+      [
+        1477,
+        "Runout checks"
+      ]
+    ],
+    "takeaway": "Size and geometry constrain different properties. A hole can have the right diameter yet lie outside its permitted position relative to the datums."
+  },
+  {
+    "module": 8,
+    "topic": "8.2",
+    "id": "E3i_XHlVCeU",
+    "title": "Understanding Aerodynamic Lift",
+    "channel": "The Efficient Engineer",
+    "focus": "How does the pressure distribution around an aerofoil relate to the direction of the airflow behind it?",
+    "chapters": [
+      [
+        0,
+        "Forces on a wing"
+      ],
+      [
+        160,
+        "Pressure over the surface"
+      ],
+      [
+        473,
+        "Air deflection and reaction"
+      ]
+    ],
+    "takeaway": "A lifting wing typically has lower pressure above than below. The resulting upward force on the wing accompanies a downward change in the airflow’s momentum."
+  },
+  {
+    "module": 8,
+    "topic": "8.2",
+    "id": "GMmNKUlXXDs",
+    "title": "Understanding Aerodynamic Drag",
+    "channel": "The Efficient Engineer",
+    "focus": "How does flow separation affect the pressure difference between the front and rear of a body?",
+    "chapters": [
+      [
+        0,
+        "Resistance in a moving fluid"
+      ],
+      [
+        149,
+        "Separation and wake pressure"
+      ],
+      [
+        286,
+        "Streamlining a shape"
+      ],
+      [
+        354,
+        "Skin friction"
+      ],
+      [
+        570,
+        "Terms in the drag equation"
+      ],
+      [
+        836,
+        "Examples in flight"
+      ]
+    ],
+    "takeaway": "Separation can leave a broad, low-pressure wake behind the body. Reduced pressure recovery at the rear increases the front-to-rear pressure difference and pressure drag."
+  },
+  {
+    "module": 8,
+    "topic": "8.5",
+    "id": "2t6tT77QFW4",
+    "title": "Aircraft Stability Explained (PPL Lesson 6)",
+    "channel": "Free Pilot Training",
+    "focus": "How can the initial response to a disturbance differ from the motion over several oscillations?",
+    "chapters": [
+      [
+        0,
+        "Response to a disturbance"
+      ],
+      [
+        129,
+        "Initial tendency and later motion"
+      ],
+      [
+        437,
+        "Pitch response"
+      ],
+      [
+        637,
+        "Roll response"
+      ],
+      [
+        851,
+        "Yaw response"
+      ]
+    ],
+    "takeaway": "Static stability describes the initial tendency after a disturbance. Dynamic stability describes whether successive oscillations shrink, persist or grow, even after an initial motion back toward trim."
+  },
+  {
+    "module": 9,
+    "topic": "9.4",
+    "id": "fO2TowS10zs",
+    "title": "Fatigue",
+    "channel": "ERAU SpecialVFR",
+    "focus": "What signs of reduced alertness might matter during a long inspection at the end of a shift?",
+    "chapters": [],
+    "takeaway": "Slower responses, repeated loss of place and missed details can signal declining vigilance. A long, repetitive inspection can make these changes harder to notice."
+  },
+  {
+    "module": 9,
+    "topic": "9.10",
+    "id": "8dfrZ-u1-FY",
+    "title": "The Dirty Dozen Aircraft Maintenance Human Factors presented by the FAA",
+    "channel": "Concorde Battery Corporation",
+    "focus": "Which conditions could turn a familiar task into a missed step, and which safeguard would you choose?",
+    "chapters": [
+      [
+        0,
+        "Work conditions and error"
+      ],
+      [
+        513,
+        "Twelve common contributors"
+      ],
+      [
+        716,
+        "Messages that fail to reach the team"
+      ],
+      [
+        928,
+        "Routine and vigilance"
+      ],
+      [
+        1275,
+        "Recovering after distraction"
+      ],
+      [
+        1806,
+        "Time of day and fatigue"
+      ],
+      [
+        3142,
+        "Unwritten practices"
+      ]
+    ],
+    "takeaway": "Familiarity can reduce vigilance, and an interruption can obscure which step was completed. A written record of the last verified stage helps the team resume accurately."
+  },
+  {
+    "module": 9,
+    "topic": "9.1",
+    "id": "JoguMjOBqRw",
+    "title": "PANEL 3 - Safety Cross Domain: Human challenges in aviation maintenance",
+    "channel": "EASA",
+    "focus": "How might scheduling pressure or unfamiliar technology affect the decisions of a maintenance team?",
+    "chapters": [],
+    "takeaway": "Schedule pressure can favour a quick diagnosis, while unfamiliar equipment can invite assumptions based on older systems. Together they can make conflicting evidence easier to dismiss."
+  },
+  {
+    "module": 10,
+    "topic": "10.3",
+    "id": "LkmCMinu8to",
+    "title": "Part-145 Occurrence Reporting Guidance 20251016",
+    "channel": "EASA",
+    "focus": "For a foreign Part-145 organisation, what determines which occurrence must be reported and who receives the report?",
+    "chapters": [],
+    "takeaway": "Under 145.A.60, actual or potential danger to aircraft or people triggers mandatory reporting to the competent authority and design organisation. Aircraft cases also go to the party responsible for continuing airworthiness, and component cases to the maintenance requester."
+  },
+  {
+    "module": 10,
+    "topic": "10.7",
+    "id": "qErJpKi6atw",
+    "title": "Instructions for Continued Airworthiness",
+    "channel": "EASA",
+    "focus": "Why does an accurate list of continued airworthiness instructions matter when an aircraft configuration changes?",
+    "chapters": [],
+    "takeaway": "A modification can introduce new inspections or change existing ones. A current list connects the installed configuration to the instructions and limitations that apply to it."
+  },
+  {
+    "module": 10,
+    "topic": "10.10",
+    "id": "hjVKxqbDus4",
+    "title": "06 FLASH TALK: Human Factors in Cybersecurity — Day 1, EASA Annual Safety Conference 2024",
+    "channel": "EASA",
+    "focus": "How could an everyday decision about digital information affect the safety of a maintenance task?",
+    "chapters": [],
+    "takeaway": "Relying on an unverified copy of a technical document could put an altered limit into use. A file can still look familiar and open normally after its contents have changed."
+  }
+]

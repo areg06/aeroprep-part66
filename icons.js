@@ -1,4 +1,5 @@
 window.ICON_PATHS = {
+  video: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/>',
   "layout-dashboard":
     '<rect width="7" height="9" x="3" y="3" rx="1" />\n  <rect width="7" height="5" x="14" y="3" rx="1" />\n  <rect width="7" height="9" x="14" y="12" rx="1" />\n  <rect width="7" height="5" x="3" y="16" rx="1" />',
   "library-big":
@@ -116,3 +117,16 @@ window.ICON_PATHS = {
   copy: '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" />\n  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />',
   "check-check": '<path d="M18 6 7 17l-5-5" />\n  <path d="m22 10-7.5 7.5L13 16" />',
 };
+
+Object.assign(window.ICON_PATHS, {
+  flame:
+    '<path fill="#ff883d" stroke="#fa7621" d="M12 22a8 8 0 0 1-7-12c.6 2.2 1.7 3 2.5 3.3C6.3 7.2 12 6.4 11 2c4.6 1.9 6.8 6 5.4 10.5 1.6-.8 2.2-2.1 2.4-3.2C22.6 16 18.7 22 12 22Z"/><path stroke="none" fill="#ffdb86" d="M12 22c-4-.2-4.6-4.2-.4-8.4.3 2.3 3.8 3.3 3.3 6.1A3 3 0 0 1 12 22"/>',
+  cards:
+    '<rect width="14" height="15" x="7" y="6" rx="2"/><path d="m4 17-2-12a2 2 0 0 1 1.6-2.3L16 1.5M11 11h6m-6 4h4"/>',
+  forum: '<path d="M21 12a8.5 8.5 0 0 1-8.5 8.5H3L5 16A8.7 8.7 0 1 1 21 12ZM8 10h9M8 14h6"/>',
+  volume: '<path d="M11 4 6 9H2v6h4l5 5zM16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>',
+  print: '<path d="M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6z"/>',
+  trash: '<path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/>',
+  download: '<path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>',
+  edit: '<path d="M4 16 16 4a3 3 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/>',
+});

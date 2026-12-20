@@ -36,7 +36,7 @@ const courseStages = [
     title: "Airframes and powerplants",
     summary:
       "Follow the systems that carry loads, transmit power and produce thrust in your aircraft category.",
-    modules: [11, 12, 15, 16, 17, 18],
+    modules: [11, 12, 13, 14, 15, 16, 17, 18],
     icon: "plane",
   },
 ];
@@ -190,11 +190,12 @@ function modulePage(id, idx, remember = true) {
     "<span>·</span>Part-66 " +
     esc(l.topic) +
     '</div></div><div class="chapter-art" aria-hidden="true" style="background-image:url(assets/module-' +
-    id +
+    (m.art || id) +
     '.webp)"></div></div>' +
     '<div class="course-layout"><article class="course-article"><div class="lesson-prose"><h2>The principle</h2>' +
     l.body.map((p) => "<p>" + esc(p) + "</p>").join("") +
     "</div>" +
+    lessonTools(id, index) +
     figure +
     workedExample(l) +
     '<aside class="takeaway">' +
@@ -203,6 +204,7 @@ function modulePage(id, idx, remember = true) {
     esc(l.takeaway) +
     "</p></div></aside>" +
     lessonTerms(id, index) +
+    relatedNotes(id, index) +
     '<details class="lesson-sources"><summary>' +
     icon("book-marked") +
     "Source reading</summary>" +

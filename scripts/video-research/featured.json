@@ -1,0 +1,52 @@
+[
+  {
+    "module": 15,
+    "topic": "15.1",
+    "id": "L24Wf0VlTE0",
+    "title": "How Jet Engines Work",
+    "channel": "Animagraffs",
+    "focus": "How does the turbine turn the fan, even though most of the air passing through the fan never enters the core?",
+    "takeaway": "Hot gas expands through the turbine. A shaft carries power from the turbine to the fan, which accelerates the bypass air. The core and bypass streams both contribute to thrust.",
+    "chapters": [
+      [0, "Identify the two air paths", "Follow the intake flow as it divides."],
+      [21, "Locate the gas generator", "Which components form the core?"],
+      [36, "Track the pressure rise", "Compare the first and last compressor stages."],
+      [78, "Add heat to the flow", "Where is fuel added to the air?"],
+      [124, "Trace the turbine shafts", "Follow the mechanical link back to the compressor."],
+      [154, "Follow the exhaust", "Find the centre body in the exhaust stream."],
+      [164, "See how bypass produces thrust", "Which part moves the air around the core?"],
+      [234, "Compare fan sizes", "How does the bypass stream change?"],
+      [253, "Locate the afterburner", "Where is the extra fuel added relative to the turbine?"],
+      [289, "Compare the engine layouts", "Trace the air paths again in each design."]
+    ]
+  },
+  {
+    "module": 11,
+    "topic": "11.2",
+    "id": "NZLbTuBDhJg",
+    "title": "How a Jet Airliner Works",
+    "channel": "Animagraffs",
+    "focus": "How do the skin, frames and stringers work together to carry loads around the fuselage?",
+    "takeaway": "In a semi-monocoque fuselage, the stressed skin shares loads with the internal structure. Frames maintain the cross-section and stringers stiffen the skin along the length of the fuselage.",
+    "chapters": [
+      [0, "Orient yourself in the cutaway"],
+      [15, "Follow the fuselage structure", "Which members run lengthwise and which wrap around the cabin?"],
+      [223, "Inspect the window layers"],
+      [257, "Find the door openings"],
+      [330, "Trace the primary controls"],
+      [390, "Compare slats and flaps"],
+      [490, "Locate the landing gear mounts"],
+      [616, "Connect the engines to the airframe"],
+      [664, "Find the auxiliary power unit"],
+      [734, "Map the fuel tanks"],
+      [921, "Follow cabin air"],
+      [980, "Trace wing anti-icing"],
+      [1015, "Locate the equipment bays"],
+      [1078, "Compare the hydraulic circuits"],
+      [1192, "Trace water and waste lines"],
+      [1279, "Locate emergency equipment"],
+      [1426, "Identify crew stations"],
+      [1476, "Locate lights and antennas"]
+    ]
+  }
+]

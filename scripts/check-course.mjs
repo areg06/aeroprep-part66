@@ -3,6 +3,12 @@ import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
+import {
+  validate as validateVideos,
+  selections,
+  render as renderVideos,
+  read as readVideoFile,
+} from "./video-research/catalogue.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const html = readFileSync(path.join(root, "index.html"), "utf8");
@@ -118,7 +124,7 @@ for (const [id, module] of byId) {
   assert(Number.isInteger(id) && id > 0, "Invalid module number");
   words(module.title, "M" + id + " title");
   assert(Number.isInteger(module.exam) && module.exam > 0, "Invalid M" + id + " syllabus exam length");
-  asset("assets/module-" + id + ".webp");
+  asset("assets/module-" + (module.art || id) + ".webp");
   array(originals[id], "M" + id + " original lessons");
   assert.equal(
     guides[id].length,
@@ -223,3 +229,91 @@ console.log(
     browser.GLOSSARY.length +
     " glossary entries.",
 );
+
+// Exercise the same bank builder, category rules and sampling path used in the browser.
+vm.runInContext(readFileSync(path.join(root, "study.js"), "utf8"), browser, { filename: "study.js" });
+const bankCode = readFileSync(path.join(root, "app.js"), "utf8");
+const part = (start, end) =>
+  bankCode.slice(bankCode.indexOf(start), bankCode.indexOf(end, bankCode.indexOf(start)));
+const runtime = vm.runInContext(
+  [
+    part("const lessons =", "const sharedKeys ="),
+    "const state={track:'B1.1'};",
+    part("const allItems =", "function createSession"),
+    "({state,form,allItems,focusNotes,questionStats,drawQuestions,poolFor,mockPool})",
+  ].join("\n"),
+  browser,
+);
+const { allItems, focusNotes, questionStats, drawQuestions, poolFor, mockPool, state, form } = runtime;
+const seen = new Set();
+const all = [...allItems.values()];
+for (const [key, q] of allItems) {
+  assert(moduleIds.has(q.module), key + " unknown module");
+  words(q.prompt, key + " question");
+  words(q.explanation, key + " explanation");
+  assert.equal(q.options.length, 3, key + " option count");
+  assert.equal(new Set(q.options.map((o) => o.trim())).size, 3, key + " duplicate option");
+  q.options.forEach((v) => words(v, key + " option"));
+  assert([0, 1, 2].includes(q.answer), key + " missing answer");
+  assert(!seen.has(q.prompt), key + " repeats " + q.prompt);
+  seen.add(q.prompt);
+}
+assert.equal(3 * focusNotes.length, all.filter((q) => q.note).length, "Missing note or duplicate ID");
+assert.equal(new Set(focusNotes.map((n) => n.title)).size, focusNotes.length, "Duplicate study term");
+assert.equal(new Set(focusNotes.map((n) => n.clue)).size, focusNotes.length, "Duplicate recall clue");
+const videos = browser.VIDEOS;
+validateVideos(videos, new Set(focusNotes.map((n) => n.topic)), true);
+const snapshot = JSON.parse(readVideoFile("watchlist/state.json"));
+const expected = selections.map((item) => {
+  const { channelId, duration, title, channel } = snapshot.videos[item.id];
+  assert.equal(item.title, title, item.id + " title needs review");
+  assert.equal(item.channel, channel, item.id + " creator needs review");
+  return { ...item, channelId, duration };
+});
+assert.equal(Object.keys(snapshot.videos).length, videos.length, "Watchlist size changed");
+assert(
+  readVideoFile("../../data/videos.js") === renderVideos(expected),
+  "Run npm run videos:refresh to update the video catalogue",
+);
+let papers = 0;
+for (const t of Object.keys(browser.tracks)) {
+  state.track = t;
+  for (const id of moduleIds) {
+    if (!browser.inTrack(id, t)) continue;
+    const pool = poolFor(id);
+    for (const v of videos.filter((v) => v.module === id)) {
+      assert(
+        pool.some((q) => q.note && q.topic === v.topic),
+        t + " video needs practice for " + v.topic,
+      );
+    }
+    assert(
+      pool.some((q) => q.note),
+      "No notes for " + t + " M" + id,
+    );
+    if (!browser.paperLength(id, t)) continue;
+    const lengths =
+      t === "B2L" && id === 13 ? browser.ratingPapers.map((r) => r[1]) : [browser.paperLength(id, t)];
+    lengths.forEach((n, i) => {
+      form.rating = i;
+      const candidates = mockPool(id);
+      const keys = drawQuestions(candidates, n);
+      assert.equal(
+        new Set(keys).size,
+        n,
+        t + " M" + id + " paper " + i + " too few questions (" + candidates.length + ")",
+      );
+      assert(keys.every((k) => allItems.get(k).module === id));
+      papers++;
+    });
+  }
+}
+console.log({
+  papers,
+  videos: videos.length,
+  chapters: videos.reduce((n, v) => n + v.chapters.length, 0),
+  notes: focusNotes.length,
+  topics: new Set(focusNotes.map((n) => n.topic)).size,
+  ...questionStats(all),
+  patterns: new Set(all.map((q) => q.family).filter(Boolean)).size,
+});

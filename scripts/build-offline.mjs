@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const runtimeTypes = /\.(?:js|css|json|html|svg|webp|png|jpe?g|avif|gif|ico|woff2?|ttf|webmanifest)$/i;
-const excludedScripts = new Set(["sw.js", "offline-manifest.js"]);
+const excludedScripts = new Set(["sw.js", "offline-manifest.js", "package.json", "package-lock.json"]);
 
 // Include new course packs and illustrations when they are added to the site.
 // Build scripts, repository metadata, source licences and documentation stay out of the cache.

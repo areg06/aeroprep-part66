@@ -1,0 +1,4 @@
+{
+  "packs": ["featured", "core", "aircraft"],
+  "minimumPerModule": 3
+}

@@ -20,7 +20,7 @@
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #6453bf;
+  color: var(--violet-dark);
 }
 .essay-grid {
   display: grid;
@@ -51,7 +51,7 @@
   gap: 8px;
 }
 .essay-meta {
-  color: #6453bf;
+  color: var(--violet-dark);
   font-size: 13px;
   font-weight: 650;
 }
@@ -70,13 +70,13 @@
 .essay-status {
   font-size: 13px;
   line-height: 1.5;
-  color: #616774;
+  color: var(--muted);
 }
 .essay-note {
   margin-top: 22px;
 }
 .essay-note a {
-  color: #5943aa;
+  color: var(--violet-dark);
   display: inline-flex;
   align-items: center;
   gap: 3px;
@@ -93,7 +93,7 @@
   font: inherit;
   font-size: 13px;
   font-weight: 650;
-  color: #5943aa;
+  color: var(--violet-dark);
   cursor: pointer;
 }
 .essay-back {
@@ -120,10 +120,10 @@
 .essay-clock {
   flex: none;
   padding: 11px 16px;
-  border: 1px solid #dcd7ef;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: #f5f3fc;
-  color: #5640a3;
+  background: var(--lilac);
+  color: var(--violet-dark);
 }
 .essay-clock span,
 .essay-clock strong {
@@ -151,8 +151,8 @@
   font: inherit;
   font-size: 15px;
   line-height: 1.6;
-  background: #fff;
-  border: 1px solid #ccd0d9;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 8px;
 }
 .essay-status {
@@ -171,7 +171,7 @@
   font-size: 15px;
 }
 .essay-checks {
-  border-top: 1px solid #e2e3ea;
+  border-top: 1px solid var(--line);
 }
 .essay-check {
   display: flex;
@@ -180,17 +180,17 @@
   font-size: 14px;
   line-height: 1.5;
   padding: 12px 0;
-  border-bottom: 1px solid #e2e3ea;
+  border-bottom: 1px solid var(--line);
   cursor: pointer;
 }
 .essay-check input {
-  accent-color: #6b55c6;
+  accent-color: var(--violet-dark);
   margin-top: 4px;
   flex: none;
 }
 .essay-count {
   display: block;
-  color: #5640a3;
+  color: var(--violet-dark);
   margin: 18px 0 6px;
   font-size: 14px;
 }

@@ -1,0 +1,98 @@
+// Appendix II 2.13. The B2L common section and each rating are separate papers.
+tracks.B2L = { name: "Avionics system ratings", modules: [13, 14] };
+window.FOCUS_NOTES.push(
+  [
+    "13.4",
+    "Traffic advisory",
+    "An alert drawing attention to nearby traffic so the crew can locate it and prepare for a possible later command.",
+    "A traffic advisory identifies a potential threat. TCAS II can later issue vertical guidance in a resolution advisory if its criteria are met.",
+    "Which TCAS II message initially draws attention to a potential traffic threat without directing a vertical manoeuvre?",
+    "Traffic advisory",
+    "Climb resolution advisory",
+    "Descend resolution advisory",
+  ],
+  [
+    "13.4",
+    "Secondary surveillance radar",
+    "A surveillance system that interrogates compatible airborne transponders and processes their replies.",
+    "An interrogation initiates a reply from the aircraft. Primary radar instead uses energy reflected from the target.",
+    "What provides the return signal used by secondary surveillance radar?",
+    "An airborne transponder reply",
+    "A reflection from the fuselage skin",
+    "A signal from a runway localiser",
+  ],
+  [
+    "13.11",
+    "Outflow valve actuator",
+    "The device moving the controlled exhaust opening used to regulate cabin pressure.",
+    "When the opening increases, more air can leave. With the same supply and other conditions, cabin pressure tends to fall.",
+    "Which device positions the controlled cabin air exit in a pressurisation system?",
+    "Outflow valve actuator",
+    "Pack temperature sensor",
+    "Recirculation fan motor",
+  ],
+  [
+    "13.12",
+    "Dual detection loop",
+    "A fire sensing arrangement with two independent detection paths in the protected zone.",
+    "Independent paths can be compared by warning logic. The actual alert criteria depend on equipment design and loop serviceability.",
+    "What distinguishes dual-loop fire detection from a single-loop installation?",
+    "Two separate sensing paths",
+    "Two extinguishing bottles",
+    "Two independent fuel supplies",
+  ],
+  [
+    "13.13",
+    "Fuel low-level switch",
+    "A discrete sensor indicating that fuel has passed below a local threshold.",
+    "Continuous quantity displays estimate the remaining contents. A threshold switch changes state when the liquid passes its sensing position.",
+    "What is the typical output of a low-level switch in a fuel tank?",
+    "A change of state at a set level",
+    "A continuous mass reading",
+    "A continuous fuel temperature reading",
+  ],
+  [
+    "13.15",
+    "Heated windscreen controller",
+    "A regulating unit that uses glazing temperature feedback to control electrical heating power.",
+    "The controller compares the feedback with its target and adjusts the energy delivered to the heating layer.",
+    "Which input directly supports closed-loop temperature control of electrically heated glazing?",
+    "Windscreen temperature sensor",
+    "Rainfall rate alone",
+    "Wiper motor position",
+  ],
+  [
+    "13.16",
+    "Air-ground discrete",
+    "A signal with defined states representing airborne and ground conditions.",
+    "A circuit may derive the state from gear compression or proximity sensing. Several systems may then share the result.",
+    "Which type of signal can tell a receiving system that the aircraft has transitioned from flight to ground?",
+    "Air-ground discrete",
+    "Gear retraction command",
+    "Wheel brake temperature",
+  ],
+);
+const surveillance = new Set([
+  "Mode A reply",
+  "Mode C reply",
+  "Mode S addressing",
+  "ADS-B Out",
+  "TCAS II resolution advisory",
+  "Airborne weather radar",
+  "Traffic advisory",
+  "Secondary surveillance radar",
+]);
+window.ratingPapers = [
+  ["Basic requirements", 32, ["13.1", "13.2", "13.5", "13.9"]],
+  ["Communication and navigation", 24, ["13.4"]],
+  ["Instruments", 20, ["13.8"]],
+  ["Autoflight", 28, ["13.3", "13.7"]],
+  ["Surveillance", 20, ["13.4"]],
+  [
+    "Airframe systems",
+    52,
+    ["13.11", "13.12", "13.13", "13.14", "13.15", "13.16", "13.17", "13.18", "13.19"],
+  ],
+];
+window.matchesRating = (topic, title, i) =>
+  ratingPapers[i][2].includes(topic) && (topic !== "13.4" || surveillance.has(title) === (i === 4));

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AeroPrep</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <style>body { font: 16px system-ui; color: #142542; text-align: center; margin-top: 30vh; }</style>
+  </head>
+  <body>
+    <img src="assets/mark.svg" alt="AeroPrep" width="52" />
+    <p>Checking for course updates…</p>
+    <noscript>AeroPrep requires JavaScript.</noscript>
+    <script>
+      async function checkRelease() {
+        if (!("serviceWorker" in navigator)) return;
+        const registration = await navigator.serviceWorker.getRegistration("./");
+        if (!registration) return;
+        await registration.update();
+        const worker = registration.installing || registration.waiting || registration.active;
+        if (!worker) return;
+        await new Promise((resolve) => {
+          function changed() {
+            if (worker.state === "installed") worker.postMessage("activate-release");
+            if (["activated", "redundant"].includes(worker.state)) resolve();
+          }
+          worker.addEventListener("statechange", changed);
+          changed();
+        });
+      }
+      const openCourse = () => location.replace("./" + location.hash);
+      Promise.race([checkRelease(), new Promise((resolve) => setTimeout(resolve, 20000))])
+        .then(openCourse, openCourse);
+    </script>
+  </body>
+</html>
